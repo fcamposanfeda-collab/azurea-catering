@@ -5,11 +5,12 @@ import ContactForm from '../components/forms/ContactForm.astro';
 import BudgetSection from '../components/sections/BudgetSection.astro';
 import ServiceArea from '../components/sections/ServiceArea.astro';
 import Reviews from '../components/sections/Reviews.astro';
+import ServicesCarousel from '../components/sections/ServicesCarousel.astro';
 import { getPageMeta } from '../data/pages-meta';
 import { routes } from '../data/routes';
 import { contact } from '../data/site';
 import SplitPhoto from '../components/ui/SplitPhoto.astro';
-import { formats, process, serviceCards, values } from '../data/content';
+import { formats, process, values } from '../data/content';
 
 const meta = getPageMeta('/');
 import { halfColumnSizes, srcsetFor } from '../utils/responsive';
@@ -74,29 +75,7 @@ import { halfColumnSizes, srcsetFor } from '../utils/responsive';
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-header section-header--center" data-reveal>
-        <span class="eyebrow">Qué hacemos</span>
-        <h2>Catering para cada tipo de celebración</h2>
-        <p class="lead">
-          El objetivo no es solo servir comida: es construir una experiencia cómoda, bonita y coherente
-          con el momento que quieres vivir.
-        </p>
-      </div>
-      <div class="grid grid--4">
-        {
-          serviceCards.map((service) => (
-            <a class="card" href={service.href} data-reveal>
-              <span class="card__meta">Azurea</span>
-              <h3>{service.title}</h3>
-              <p>{service.text}</p>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
+  <ServicesCarousel />
 
   <Reviews />
 

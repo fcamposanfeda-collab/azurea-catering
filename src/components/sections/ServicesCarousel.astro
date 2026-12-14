@@ -1,0 +1,141 @@
+---
+import { srcsetFor } from '../../utils/responsive';
+
+const slides = [
+  {
+    title: 'Bodas',
+    text: 'Cóctel de bienvenida, banquete servido, estaciones y candy bar (mesa dulce) para el día más importante.',
+    href: '/bodas/',
+    image: '/images/optimized/azurea-finca-montaje.webp',
+    position: 'center 85%',
+    alt: 'Equipo de Azurea montando el cóctel de una boda en una finca',
+  },
+  {
+    title: 'Comuniones',
+    text: 'Menús para adultos y niños, candy bar y montaje en casa, jardín o salón.',
+    href: '/comuniones/',
+    image: '/images/optimized/azurea-candy-bar-comunion.webp',
+    alt: 'Candy bar de comunión montado por Azurea',
+  },
+  {
+    title: 'Celebraciones',
+    text: 'Cumpleaños, aniversarios, bautizos y fiestas en casa o en finca, con un catering flexible.',
+    href: '/celebraciones/',
+    image: '/images/optimized/azurea-cervezas-fuente.webp',
+    alt: 'Cervezas frías en una fuente con hielo en una celebración al aire libre',
+  },
+  {
+    title: 'Empresas',
+    text: 'Cenas de Navidad, cócteles, inauguraciones, desayunos y coffee breaks.',
+    href: '/catering-empresas/',
+    image: '/images/optimized/azurea-salmorejo-servicio.webp',
+    alt: 'Camarero de Azurea sirviendo salmorejo en un evento de empresa',
+  },
+  {
+    title: 'Corners y estaciones',
+    text: 'Rincón del vermut, quesos, jamón al corte y más estaciones para completar tu evento.',
+    href: '/crea-tu-evento/',
+    image: '/images/optimized/azurea-carrito-aperitivos.webp',
+    alt: 'Carrito de aperitivos de Azurea con rincón del vermut en un jardín',
+  },
+];
+---
+
+<section class="section services-carousel" aria-labelledby="servicios-carrusel">
+  <div class="container">
+    <div class="services-carousel__head" data-reveal>
+      <div class="section-header">
+        <span class="eyebrow">Qué hacemos</span>
+        <h2 id="servicios-carrusel">Catering para cada tipo de celebración</h2>
+      </div>
+      <div class="services-carousel__nav">
+        <button class="services-carousel__arrow" type="button" data-carousel-prev aria-label="Servicio anterior">
+          <span aria-hidden="true">←</span>
+        </button>
+        <button class="services-carousel__arrow" type="button" data-carousel-next aria-label="Servicio siguiente">
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="services-carousel__viewport">
+    <ul class="services-carousel__track" data-carousel-track aria-label="Servicios de Azurea">
+      {
+        slides.map((slide, index) => (
+          <li class="services-carousel__slide">
+            <a class="services-carousel__card" href={slide.href}>
+              <img
+                src={slide.image}
+                srcset={srcsetFor(slide.image)}
+                sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 82vw"
+                alt={slide.alt}
+                width="1400"
+                height="1050"
+                loading={index < 3 ? 'eager' : 'lazy'}
+                decoding="async"
+                style={slide.position ? `object-position: ${slide.position}` : undefined}
+              />
+              <span class="services-carousel__body">
+                <span class="services-carousel__number">{String(index + 1).padStart(2, '0')}</span>
+                <span class="services-carousel__title">{slide.title}</span>
+                <span class="services-carousel__text">{slide.text}</span>
+                <span class="services-carousel__more">Ver más <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="services-carousel__dots" data-carousel-dots aria-hidden="true">
+    {slides.map((_, index) => <span class:list={['services-carousel__dot', { 'is-active': index === 0 }]} />)}
+  </div>
+</section>
+
+<script>
+  const track = document.querySelector<HTMLElement>('[data-carousel-track]');
+  if (track) {
+    const slides = Array.from(track.children) as HTMLElement[];
+    const dots = Array.from(document.querySelectorAll<HTMLElement>('[data-carousel-dots] span'));
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth';
+    const stepSize = () => slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || '0');
+    const maxScroll = () => track.scrollWidth - track.clientWidth;
+    const atEnd = () => track.scrollLeft >= maxScroll() - 8;
+
+    const step = (dir: number) => {
+      if (dir > 0 && atEnd()) track.scrollTo({ left: 0, behavior });
+      else if (dir < 0 && track.scrollLeft <= 8) track.scrollTo({ left: maxScroll(), behavior });
+      else track.scrollBy({ left: dir * stepSize(), behavior });
+    };
+
+    let timer: number | undefined;
+    let userStopped = false;
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      if (reduced || userStopped) return;
+      stop();
+      timer = window.setInterval(() => step(1), 5000);
+    };
+    const userStop = () => { userStopped = true; stop(); };
+
+    document.querySelector('[data-carousel-prev]')?.addEventListener('click', () => { userStop(); step(-1); });
+    document.querySelector('[data-carousel-next]')?.addEventListener('click', () => { userStop(); step(1); });
+    ['pointerdown', 'touchstart', 'wheel', 'focusin'].forEach((ev) => track.addEventListener(ev, userStop, { passive: true }));
+    track.addEventListener('mouseenter', stop);
+    track.addEventListener('mouseleave', start);
+
+    let raf = 0;
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const i = atEnd() ? slides.length - 1 : Math.round(track.scrollLeft / stepSize());
+        dots.forEach((d, j) => d.classList.toggle('is-active', j === i));
+      });
+    }, { passive: true });
+
+    new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()), { threshold: 0.4 }).observe(track);
+  }
+</script>
