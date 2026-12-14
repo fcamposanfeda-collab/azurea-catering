@@ -4,9 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Reconstrucción diaria: publica sola los artículos del blog programados con fecha futura.
+  # Reconstrucción tres veces al día: publica solos los artículos del blog programados con fecha
+  # futura. Varias horas porque GitHub retrasa u omite a veces las ejecuciones programadas.
   schedule:
-    - cron: '30 5 * * *'
+    - cron: '30 5,11,17 * * *'
 
 permissions:
   contents: read
