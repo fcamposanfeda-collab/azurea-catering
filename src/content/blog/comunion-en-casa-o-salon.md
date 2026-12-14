@@ -68,6 +68,6 @@ En casa funciona muy bien un **cóctel largo** o un formato mixto con mesa infan
 
 ## Presupuesto
 
-En casa se ahorra el alquiler del espacio, pero puede hacer falta mobiliario o carpa. En salón, el espacio se paga pero viene equipado. Pide presupuesto de las dos opciones con el mismo menú para comparar. En Azurea las celebraciones parten desde 25 € por persona y cada propuesta se hace a medida.
+En casa se ahorra el alquiler del espacio, pero puede hacer falta mobiliario o carpa. En salón, el espacio se paga pero viene equipado. Pide presupuesto de las dos opciones con el mismo menú para comparar. En Azurea los menús de comunión parten desde 30 € por persona y cada propuesta se hace a medida.
 
 Mira nuestro [catering para comuniones](/comuniones/) o [escríbenos](/contacto/) con la fecha, el lugar y el número de adultos y niños.

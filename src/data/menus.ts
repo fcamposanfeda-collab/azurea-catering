@@ -69,7 +69,7 @@ export const corners: { title: string; text: string }[] = [
   { title: 'Vermut y gildas', text: 'El ritual del aperitivo: vermut, gildas y encurtidos.' },
   { title: 'Brasas en directo', text: 'Chorizo, morcilla, panceta y secreto ibérico sobre carbón natural.' },
   { title: 'Paellas y arroces', text: 'Arroces al momento: de pollo, de marisco, del señoret, negro o con bogavante.' },
-  { title: 'Candy bar y mesa dulce', text: 'Golosinas, pastelitos y palmeras de chocolate, con la estética del evento.' },
+  { title: 'Candy bar (mesa dulce)', text: 'Golosinas, pastelitos y palmeras de chocolate, con la estética del evento.' },
 ];
 
 export const cocktailMenus: MenuExample[] = [
