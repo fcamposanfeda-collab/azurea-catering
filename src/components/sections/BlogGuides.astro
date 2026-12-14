@@ -1,0 +1,37 @@
+---
+import { getPublishedPosts, postPath } from '../../utils/blog';
+
+interface Props {
+  category: 'Bodas' | 'Comuniones' | 'Empresas' | 'Celebraciones' | 'Consejos';
+  title: string;
+  limit?: number;
+}
+
+const { category, title, limit = 3 } = Astro.props;
+// Solo artículos ya publicados: la lista crece sola con cada reconstrucción diaria.
+const posts = (await getPublishedPosts()).filter((post) => post.data.category === category).slice(0, limit);
+---
+
+{
+  posts.length > 0 && (
+    <section class="section" aria-labelledby={`guias-${category.toLowerCase()}`}>
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <span class="eyebrow">Guías del blog</span>
+          <h2 id={`guias-${category.toLowerCase()}`}>{title}</h2>
+        </div>
+        <div class="grid grid--3">
+          {posts.map((post) => (
+            <article class="card" data-reveal>
+              <span class="card__meta">{post.data.category}</span>
+              <h3 class="post-card__title">
+                <a href={postPath(post)}>{post.data.title}</a>
+              </h3>
+              <p>{post.data.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

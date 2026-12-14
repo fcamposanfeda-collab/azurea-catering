@@ -5,6 +5,8 @@ import SplitPhoto from '../components/ui/SplitPhoto.astro';
 import BudgetCallout from '../components/ui/BudgetCallout.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
 import Reviews from '../components/sections/Reviews.astro';
+import BlogGuides from '../components/sections/BlogGuides.astro';
+import { zones, zonePath } from '../data/zones';
 import { weddingFaqs } from '../data/faqs';
 import { getPageMeta } from '../data/pages-meta';
 import { routes } from '../data/routes';
@@ -55,16 +57,102 @@ const meta = getPageMeta('/bodas');
     </div>
   </section>
 
-  <section class="section section--dark">
+  <section class="section section--cream" aria-labelledby="bodas-zona">
     <div class="container">
       <div class="section-header section-header--center" data-reveal>
-        <span class="eyebrow">Momentos</span>
-        <h2>Un recorrido gastronómico con intención</h2>
+        <span class="eyebrow">Dónde servimos</span>
+        <h2 id="bodas-zona">Catering de boda en Ciudad Real y en fincas a una hora</h2>
+      <p class="lead">
+        Hacemos el catering y el banquete de bodas en Ciudad Real capital, en fincas, jardines y salones de la
+        provincia y en localidades a alrededor de una hora. Trabajamos con bodas de unos 30 invitados y con
+        celebraciones de alrededor de 500, y adaptamos cocina, personal y montaje a cada espacio.
+      </p>
+      <p class="lead">
+        Cada boda se presupuesta a medida. Como referencia orientativa, un menú de boda completo parte de
+        <strong>unos 100 € por invitado</strong>; no es un mínimo, y según lo que personalicéis puede quedar por
+        debajo o por encima. Os explicamos qué hace variar el precio en
+        <a href="/blog/precio-catering-boda-ciudad-real/">cuánto cuesta un catering de boda en Ciudad Real</a>.
+      </p>
+      </div>
+      <ul class="place-list zone-links" data-reveal>
+        {
+          zones.map((zone) => (
+            <li>
+              <a href={zonePath(zone)}>Bodas en {zone.town}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--dark" aria-labelledby="bodas-formatos">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">Formatos</span>
+        <h2 id="bodas-formatos">Banquete, cóctel o formato mixto</h2>
+        <p class="lead">Elegimos el formato con vosotros según los invitados, el espacio y el ambiente que queréis.</p>
       </div>
       <div class="grid grid--3">
-        <div class="card card--dark" data-reveal><span class="card__number">01</span><h3>Bienvenida</h3><p>Bebidas, primeros bocados y una llegada cuidada para romper el hielo.</p></div>
-        <div class="card card--dark" data-reveal><span class="card__number">02</span><h3>Cóctel o banquete</h3><p>Un formato elegante, cómodo y adaptado al espacio y al número de invitados.</p></div>
-        <div class="card card--dark" data-reveal><span class="card__number">03</span><h3>Final dulce</h3><p>Postres, mesa dulce o detalles finales para cerrar la celebración con sabor.</p></div>
+        <div class="card card--dark" data-reveal>
+          <span class="card__number">01</span>
+          <h3>Banquete servido en mesa</h3>
+          <p>Cóctel de bienvenida y después entrante, principal y postre servidos en mesa. El más cómodo cuando hay muchas personas mayores y momentos muy marcados.</p>
+        </div>
+        <div class="card card--dark" data-reveal>
+          <span class="card__number">02</span>
+          <h3>Cóctel largo</h3>
+          <p>Bocados fríos y calientes, estaciones a la vista y postres en formato pequeño. Más ambiente y libertad de espacio, con asientos para quien los necesite.</p>
+        </div>
+        <div class="card card--dark" data-reveal>
+          <span class="card__number">03</span>
+          <h3>Formato mixto</h3>
+          <p>Cóctel amplio de pie y un banquete más corto sentado. Une el ambiente del cóctel y la comodidad de la mesa, y encaja muy bien en bodas en finca.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div data-reveal>
+        <span class="eyebrow">Bodas en finca</span>
+        <h2>Nos encargamos también de la logística</h2>
+        <p class="lead">
+          Una boda en finca da libertad, pero hay que resolver lo que en un salón ya viene hecho. Lo revisamos con
+          vosotros antes del presupuesto.
+        </p>
+        <ul class="feature-list">
+          <li>Cocina de apoyo o equipamiento propio si la finca no tiene cocina.</li>
+          <li>Menaje, mantelería y, si hace falta, mobiliario.</li>
+          <li>Camareros, cocineros y coordinación de tiempos con la finca, la música y la fotografía.</li>
+          <li>Plan B para lluvia o calor: zonas de sombra, carpas o cambio de ubicación del cóctel.</li>
+        </ul>
+        <p>
+          Lo tenéis todo en nuestro <a href="/blog/checklist-boda-en-finca/">checklist de boda en finca con catering externo</a>.
+        </p>
+      </div>
+      <SplitPhoto
+        src="/images/optimized/azurea-mesa-exterior.webp"
+        alt="Mesa montada al aire libre para una celebración con catering de Azurea"
+      />
+    </div>
+  </section>
+
+  <section class="section section--cream" aria-labelledby="bodas-proceso">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">Cómo trabajamos</span>
+        <h2 id="bodas-proceso">Del primer mensaje al día de la boda</h2>
+      </div>
+      <div class="grid grid--4">
+        <div class="card" data-reveal><span class="card__number">01</span><h3>Nos contáis la idea</h3><p>Fecha, lugar, número aproximado de invitados y el presupuesto que queréis destinar.</p></div>
+        <div class="card" data-reveal><span class="card__number">02</span><h3>Propuesta por escrito</h3><p>Menú, bebida, servicio y montaje detallados, con lo que incluye y lo que no.</p></div>
+        <div class="card" data-reveal><span class="card__number">03</span><h3>Ajustamos cada detalle</h3><p>Platos, menús especiales, mesa dulce, corners y horarios hasta dejarlo a vuestro gusto.</p></div>
+        <div class="card" data-reveal><span class="card__number">04</span><h3>El día de la boda</h3><p>Montaje, servicio y coordinación para que vosotros solo tengáis que disfrutar.</p></div>
+      </div>
+      <div class="cta-actions cta-actions--center" data-reveal>
+        <Button href={routes.contact} size="lg">Pedir presupuesto de boda</Button>
       </div>
     </div>
   </section>
@@ -119,6 +207,8 @@ const meta = getPageMeta('/bodas');
   </section>
 
   <Reviews />
+
+  <BlogGuides category="Bodas" title="Guías para organizar el catering de vuestra boda" />
 
   <FaqSection title="Catering de boda en Ciudad Real: lo que más nos preguntan" items={weddingFaqs} />
 </BaseLayout>

@@ -4,6 +4,11 @@ import Button from '../components/ui/Button.astro';
 import SplitPhoto from '../components/ui/SplitPhoto.astro';
 import BudgetCallout from '../components/ui/BudgetCallout.astro';
 import DossierDownload from '../components/sections/DossierDownload.astro';
+import FaqSection from '../components/sections/FaqSection.astro';
+import Reviews from '../components/sections/Reviews.astro';
+import BlogGuides from '../components/sections/BlogGuides.astro';
+import { communionFaqs } from '../data/faqs';
+import { zones, zonePath } from '../data/zones';
 import { getPageMeta } from '../data/pages-meta';
 import { routes } from '../data/routes';
 
@@ -14,7 +19,7 @@ const meta = getPageMeta('/comuniones');
   <section class="page-hero">
     <div class="container section-header" data-reveal>
       <span class="eyebrow">Comuniones</span>
-      <h1>Catering para comuniones con menú personalizado para toda la familia</h1>
+      <h1>Catering y menú de comunión en Ciudad Real, para adultos y niños</h1>
       <p class="lead">
         Diseñamos comuniones personalizadas, con propuestas para adultos y niños, un catering especial,
         y opciones adaptadas a lo que necesite tu celebración. Trabajamos en Ciudad Real y a alrededor
@@ -47,6 +52,122 @@ const meta = getPageMeta('/comuniones');
         src="/images/optimized/azurea-dulce.webp"
         alt="Torre de copas preparada para el brindis de una celebración de Azurea"
       />
+    </div>
+  </section>
+
+  <section class="section section--cream" aria-labelledby="menu-comunion">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">El menú</span>
+        <h2 id="menu-comunion">Menú de comunión: así lo planteamos</h2>
+        <p class="lead">
+          Un menú para los mayores y otro para los niños, pensados para que todos coman bien y la celebración
+          tenga buen ritmo. Este es un ejemplo de estructura: cada menú se diseña a medida.
+        </p>
+      </div>
+      <div class="grid grid--2">
+        <div class="card" data-reveal>
+          <span class="card__meta">Adultos</span>
+          <h3>Menú de adultos</h3>
+          <ul class="feature-list">
+            <li><span><strong>Cóctel de bienvenida:</strong> jamón, queso manchego y bocados fríos y calientes.</span></li>
+            <li><span><strong>Entrante</strong> fresco y de temporada, como ensaladas o cremas frías en mayo.</span></li>
+            <li><span><strong>Principal</strong> de carne o pescado.</span></li>
+            <li><span><strong>Postre y tarta</strong> de comunión para el momento de las fotos.</span></li>
+          </ul>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__meta">Niños</span>
+          <h3>Menú infantil</h3>
+          <ul class="feature-list">
+            <li><span><strong>Entrantes para compartir</strong> sencillos y reconocibles.</span></li>
+            <li><span><strong>Un principal</strong> fácil de comer, para que vuelvan pronto a jugar.</span></li>
+            <li><span><strong>Postre</strong> con helado o la tarta.</span></li>
+            <li><span><strong>Mesa propia</strong>: los niños comen antes y los adultos disfrutan con calma.</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="place-note" data-reveal>
+        Preparamos aparte y bien identificados los platos para celíacos, alérgicos o intolerantes. Más ideas en
+        <a href="/blog/menu-comunion-adultos-ninos/">menú de comunión para adultos y niños</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--dark" aria-labelledby="formatos-comunion">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">Formatos</span>
+        <h2 id="formatos-comunion">Comida en mesa, cóctel o formato mixto</h2>
+      </div>
+      <div class="grid grid--3">
+        <div class="card card--dark" data-reveal>
+          <span class="card__number">01</span>
+          <h3>Comida servida en mesa</h3>
+          <p>La opción clásica. Funciona muy bien cuando hay muchas personas mayores en la familia.</p>
+        </div>
+        <div class="card card--dark" data-reveal>
+          <span class="card__number">02</span>
+          <h3>Cóctel largo</h3>
+          <p>Más informal y dinámico. Ideal en casa o en jardín, cuando no caben todos sentados.</p>
+        </div>
+        <div class="card card--dark" data-reveal>
+          <span class="card__number">03</span>
+          <h3>Mixto con mesa infantil</h3>
+          <p>Aperitivo de pie y mesa para los adultos, mientras los niños comen en su propia mesa. Es el que más recomendamos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <SplitPhoto
+        src="/images/optimized/azurea-macarons.webp"
+        alt="Macarons de colores preparados por Azurea para una mesa dulce"
+      />
+      <div data-reveal>
+        <span class="eyebrow">Mesa dulce</span>
+        <h2>Nos encargamos de la mesa dulce de la comunión</h2>
+        <p class="lead">
+          Es el rincón más fotografiado del día. La preparamos junto con el menú, con la temática y los colores
+          de la comunión, para que no se dupliquen postres y esté montada y repuesta a su hora.
+        </p>
+        <ul class="feature-list">
+          <li>Tarta de comunión como protagonista.</li>
+          <li>Galletas decoradas, macarons, pasteles pequeños y golosinas.</li>
+          <li>Algo fresco, como fruta, para equilibrar.</li>
+          <li>Dulces identificados para niños con alergias.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream" aria-labelledby="donde-comunion">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">Dónde servimos</span>
+        <h2 id="donde-comunion">Comunión en casa, en jardín o en salón</h2>
+      <p class="lead">
+        Servimos comuniones en casas, jardines, fincas y salones de Ciudad Real y de localidades a alrededor de una
+        hora. Si la celebración es en casa, llevamos lo que haga falta: menaje, mobiliario, personal de servicio y
+        montaje y recogida, para que la familia no tenga que ocuparse de nada.
+      </p>
+      <p class="lead">
+        <strong>Cuándo reservar:</strong> los fines de semana de mayo concentran la mayoría de las comuniones y se
+        ocupan muchos meses antes. En cuanto tengáis la fecha de la parroquia, pedid presupuesto con el lugar y el
+        número de adultos y niños.
+      </p>
+      </div>
+      <ul class="place-list zone-links" data-reveal>
+        {
+          zones.map((zone) => (
+            <li>
+              <a href={zonePath(zone)}>Comuniones en {zone.town}</a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
@@ -99,6 +220,12 @@ const meta = getPageMeta('/comuniones');
       </div>
     </div>
   </section>
+  <Reviews />
+
+  <BlogGuides category="Comuniones" title="Guías para organizar la comunión" />
+
+  <FaqSection title="Catering de comunión en Ciudad Real: lo que más nos preguntan" items={communionFaqs} />
+
   <DossierDownload defaultEvent="Comunión" />
 </BaseLayout>
 
