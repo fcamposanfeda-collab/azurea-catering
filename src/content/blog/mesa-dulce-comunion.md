@@ -10,8 +10,8 @@ faqs:
     answer: 'Depende de si sustituye al postre o lo complementa. Si ya hay tarta y postre, basta con dos o tres piezas pequeñas por persona; los niños suelen tomar más.'
   - question: '¿Puede la mesa dulce ser apta para niños con alergias?'
     answer: 'Sí. Conviene saber las alergias de antemano e identificar cada dulce, o preparar una parte de la mesa sin el alérgeno.'
-  - question: '¿Lo organiza el catering?'
-    answer: 'Puede hacerlo. Coordinarlo con el catering evita duplicar postres y asegura que la mesa esté montada y repuesta a la hora adecuada.'
+  - question: '¿Os encargáis vosotros de la mesa dulce de la comunión?'
+    answer: 'Sí. En las comuniones nos encargamos de la mesa dulce junto con el menú, así no se duplican postres y la mesa está montada y repuesta a la hora adecuada.'
 ---
 
 **Una buena mesa dulce de comunión tiene una tarta protagonista, cuatro o cinco tipos de dulces pequeños, una paleta de dos o tres colores y un lugar visible para las fotos.** Más variedad no la hace mejor; un diseño coherente y bien repuesto, sí.
@@ -50,6 +50,6 @@ Pedid las alergias en la invitación y marcad cada dulce con un cartel. Si hay u
 
 ## Cuándo encargarla
 
-Junto con el catering de la comunión, en cuanto tengáis la fecha. Así se coordina con el menú y no se duplican postres.
+Junto con el catering de la comunión, en cuanto tengáis la fecha. En Azurea **nos encargamos de la mesa dulce** de las comuniones junto con el menú, así se coordina todo y no se duplican postres.
 
 Si estáis decidiendo dónde celebrarla, os ayudará [comunión en casa o en salón](/blog/comunion-en-casa-o-salon/). Mira nuestro [catering para comuniones](/comuniones/) o [pídenos presupuesto](/contacto/).

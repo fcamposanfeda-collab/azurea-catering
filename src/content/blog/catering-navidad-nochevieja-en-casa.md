@@ -8,13 +8,13 @@ imageAlt: 'Ilustración de una mesa navideña en casa con fuente de asado, velas
 faqs:
   - question: '¿Con cuánta antelación hay que pedir un catering para Navidad?'
     answer: 'Cuanto antes, mejor. Las fechas de Nochebuena, Navidad, Nochevieja y Año Nuevo se llenan primero. Escríbenos con la fecha, el número de personas y la dirección y te confirmamos disponibilidad.'
-  - question: '¿Podéis servir la cena en casa con personal?'
-    answer: 'Sí. Podemos llevar la comida lista para servir o encargarnos también del servicio en mesa, el montaje y la recogida, según lo que necesites.'
+  - question: '¿Lleváis camareros a casa en Nochebuena y Nochevieja?'
+    answer: 'El 24 y el 31 de diciembre llevamos la comida lista para servir, sin personal de sala. Para otras fechas de Navidad podemos encargarnos también del servicio, el montaje y la recogida.'
   - question: '¿Adaptáis el menú a alergias o a niños?'
     answer: 'Sí. Todo el menú es personalizado: preparamos platos sin gluten o sin otros alérgenos y menú infantil cuando hace falta.'
 ---
 
-Para celebrar la Navidad o la Nochevieja en casa sin pasar el día en la cocina, lo más práctico es **encargar el menú a un catering y decidir solo tres cosas**: el formato (cóctel o comida en mesa), el número exacto de invitados y si quieres que el catering también sirva y recoja. Con eso resuelto, el resto se organiza solo.
+Para celebrar la Navidad o la Nochevieja en casa sin pasar el día en la cocina, lo más práctico es **encargar el menú a un catering y decidir solo tres cosas**: el formato (cóctel o comida en mesa), el número exacto de invitados y a qué hora necesitas recibir la comida. Con eso resuelto, el resto se organiza solo.
 
 ## Elige el formato según la casa y los invitados
 
@@ -39,20 +39,22 @@ Para Nochevieja conviene dejar preparadas **las uvas** y algo de **recena** (cal
 
 Confirma el número final unos días antes y **cuenta a los niños aparte**, porque su menú y sus raciones son distintos. Avisa también de las alergias e intolerancias con tiempo: se preparan aparte y se identifican.
 
-## Servicio: solo comida o comida con personal
+## Nochebuena y Nochevieja: comida lista para servir
 
-- **Solo comida**: recibes los platos listos para servir o para terminar de calentar, con indicaciones claras.
-- **Con personal**: el catering monta, sirve y recoge. Es la opción que de verdad te deja disfrutar de la noche, sobre todo a partir de diez o doce personas.
+El **24 y el 31 de diciembre** llevamos la comida a casa **lista para servir o para terminar de calentar**, con indicaciones claras de cada plato, **sin camareros**. Así cada familia celebra a su ritmo y en la intimidad.
+
+Para otras celebraciones navideñas (comidas familiares, reuniones de amigos o el día de Navidad o Año Nuevo, según disponibilidad) podemos encargarnos también del montaje, el servicio y la recogida.
 
 ## Lo que conviene tener listo en casa
 
 - Espacio libre en la cocina o una mesa auxiliar para emplatar.
 - Hueco en la nevera para bebidas y postres.
 - Vajilla y cristalería suficientes, o pedirlas al catering.
-- Un horario claro: hora de llegada, de servir y de recogida.
+- Un horario claro de entrega y alguien en casa para recibir el pedido.
+- Fuentes o recipientes para servir, si prefieres emplatar a tu gusto.
 
 ## Precio
 
-Cada celebración se presupuesta a medida, según el menú, las bebidas y si incluye servicio. Como referencia, en Azurea las celebraciones parten **desde 25 € por persona**, y el precio final depende de lo que elijas.
+Cada celebración se presupuesta a medida, según el menú, las bebidas y el servicio. Como referencia, en Azurea las celebraciones parten **desde 25 € por persona**, y el precio final depende de lo que elijas.
 
 Mira nuestro [catering para celebraciones](/celebraciones/) o [escríbenos](/contacto/) con la fecha, el número de personas y la dirección para comprobar disponibilidad.
