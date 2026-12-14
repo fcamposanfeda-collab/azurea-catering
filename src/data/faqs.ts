@@ -25,6 +25,49 @@ export const weddingFaqs = [
     answer:
       'Sí. Preparamos platos para invitados celíacos, con alergias o intolerancias, vegetarianos, veganos y niños. Solo tenéis que indicarlo al confirmar el número de invitados.',
   },
+  {
+    question: '¿Qué es mejor para una boda, cóctel o banquete?',
+    answer:
+      'Depende de los invitados y del espacio. El banquete sentado es más cómodo si hay muchas personas mayores; el cóctel largo da más ambiente y se adapta a espacios sin sitio para una mesa por invitado. En muchas bodas proponemos un formato mixto: cóctel amplio de pie y después un banquete más corto sentado.',
+  },
+  {
+    question: '¿Podéis hacer el catering en una finca sin cocina?',
+    answer:
+      'Sí. Si la finca no tiene cocina ni zona de apoyo, llevamos el equipamiento necesario y, si hace falta, mobiliario, menaje y mantelería. Lo revisamos con vosotros al preparar el presupuesto para que no haya sorpresas.',
+  },
+  {
+    question: '¿Con cuánta antelación hay que reservar el catering de la boda?',
+    answer:
+      'Lo habitual es reservarlo entre 9 y 12 meses antes, en cuanto tengáis fecha y lugar. Los sábados de mayo, junio y septiembre son los que antes se ocupan.',
+  },
+] as const;
+
+export const communionFaqs = [
+  {
+    question: '¿Cuánto cuesta el catering de una comunión en Ciudad Real?',
+    answer:
+      'Es totalmente personalizado: depende del número de adultos y niños, del menú, del formato y del servicio que incluyáis. Como referencia, las celebraciones parten de 25 € por persona. Nos decís cuánto queréis invertir y os preparamos opciones reales dentro de ese presupuesto.',
+  },
+  {
+    question: '¿Hacéis menú infantil para comuniones?',
+    answer:
+      'Sí. Preparamos un menú infantil propio, pensado para que los niños coman bien y rápido, y lo adaptamos a alergias e intolerancias. Lo habitual es que los niños tengan su propia mesa y coman antes que los adultos.',
+  },
+  {
+    question: '¿Os encargáis de la mesa dulce de la comunión?',
+    answer:
+      'Sí. Nos encargamos de la mesa dulce junto con el menú, con la temática y los colores de la comunión, para que se coordine con los postres y esté montada y repuesta a la hora adecuada.',
+  },
+  {
+    question: '¿Podéis servir la comunión en casa o en un jardín?',
+    answer:
+      'Sí. Servimos comuniones en casas, jardines, fincas y salones de Ciudad Real y de localidades a alrededor de una hora. Si hace falta, llevamos menaje, mobiliario y personal de servicio.',
+  },
+  {
+    question: '¿Cuándo hay que reservar el catering de la comunión?',
+    answer:
+      'En cuanto tengáis la fecha de la parroquia. Los fines de semana de mayo concentran la mayoría de las comuniones y se ocupan muchos meses antes.',
+  },
 ] as const;
 
 export const businessFaqs = [
