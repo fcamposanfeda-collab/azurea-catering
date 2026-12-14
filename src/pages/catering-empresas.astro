@@ -5,6 +5,8 @@ import SplitPhoto from '../components/ui/SplitPhoto.astro';
 import BudgetCallout from '../components/ui/BudgetCallout.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
 import { businessFaqs } from '../data/faqs';
+import MenuExamples from '../components/sections/MenuExamples.astro';
+import { businessMenus } from '../data/menus';
 import { getPageMeta } from '../data/pages-meta';
 import { routes } from '../data/routes';
 
@@ -109,6 +111,14 @@ const meta = getPageMeta('/catering-empresas');
       </div>
     </div>
   </section>
+
+  <MenuExamples
+    id="empresas-propuestas"
+    eyebrow="Propuestas"
+    title="Coffee break, desayunos y cócteles de empresa"
+    lead="Ejemplos reales de lo que servimos en jornadas, formaciones, presentaciones y celebraciones de empresa. Adaptamos cantidades y horarios al programa del evento."
+    menus={businessMenus}
+  />
 
   <section class="section section--dark">
     <div class="container">

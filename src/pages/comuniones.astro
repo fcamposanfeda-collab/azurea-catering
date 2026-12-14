@@ -8,6 +8,8 @@ import FaqSection from '../components/sections/FaqSection.astro';
 import Reviews from '../components/sections/Reviews.astro';
 import BlogGuides from '../components/sections/BlogGuides.astro';
 import { communionFaqs } from '../data/faqs';
+import MenuExamples from '../components/sections/MenuExamples.astro';
+import { communionMenus } from '../data/menus';
 import { zones, zonePath } from '../data/zones';
 import { getPageMeta } from '../data/pages-meta';
 import { routes } from '../data/routes';
@@ -55,44 +57,14 @@ const meta = getPageMeta('/comuniones');
     </div>
   </section>
 
-  <section class="section section--cream" aria-labelledby="menu-comunion">
-    <div class="container">
-      <div class="section-header section-header--center" data-reveal>
-        <span class="eyebrow">El menú</span>
-        <h2 id="menu-comunion">Menú de comunión: así lo planteamos</h2>
-        <p class="lead">
-          Un menú para los mayores y otro para los niños, pensados para que todos coman bien y la celebración
-          tenga buen ritmo. Este es un ejemplo de estructura: cada menú se diseña a medida.
-        </p>
-      </div>
-      <div class="grid grid--2">
-        <div class="card" data-reveal>
-          <span class="card__meta">Adultos</span>
-          <h3>Menú de adultos</h3>
-          <ul class="feature-list">
-            <li><span><strong>Cóctel de bienvenida:</strong> jamón, queso manchego y bocados fríos y calientes.</span></li>
-            <li><span><strong>Entrante</strong> fresco y de temporada, como ensaladas o cremas frías en mayo.</span></li>
-            <li><span><strong>Principal</strong> de carne o pescado.</span></li>
-            <li><span><strong>Postre y tarta</strong> de comunión para el momento de las fotos.</span></li>
-          </ul>
-        </div>
-        <div class="card" data-reveal>
-          <span class="card__meta">Niños</span>
-          <h3>Menú infantil</h3>
-          <ul class="feature-list">
-            <li><span><strong>Entrantes para compartir</strong> sencillos y reconocibles.</span></li>
-            <li><span><strong>Un principal</strong> fácil de comer, para que vuelvan pronto a jugar.</span></li>
-            <li><span><strong>Postre</strong> con helado o la tarta.</span></li>
-            <li><span><strong>Mesa propia</strong>: los niños comen antes y los adultos disfrutan con calma.</span></li>
-          </ul>
-        </div>
-      </div>
-      <p class="place-note" data-reveal>
-        Preparamos aparte y bien identificados los platos para celíacos, alérgicos o intolerantes. Más ideas en
-        <a href="/blog/menu-comunion-adultos-ninos/">menú de comunión para adultos y niños</a>.
-      </p>
-    </div>
-  </section>
+  <MenuExamples
+    id="menu-comunion"
+    eyebrow="El menú"
+    title="Menú de comunión: platos de nuestras propuestas"
+    lead="Estos son platos reales de nuestros menús de comunión. Cada menú se diseña a medida: elegís los entrantes, el segundo y el postre que mejor encajen con vuestra familia."
+    menus={communionMenus}
+    footnote='Preparamos aparte y bien identificados los platos para celíacos, alérgicos o intolerantes. Más ideas en <a href="/blog/menu-comunion-adultos-ninos/">menú de comunión para adultos y niños</a>.'
+  />
 
   <section class="section section--dark" aria-labelledby="formatos-comunion">
     <div class="container">
@@ -135,7 +107,8 @@ const meta = getPageMeta('/comuniones');
         </p>
         <ul class="feature-list">
           <li>Tarta de comunión como protagonista.</li>
-          <li>Galletas decoradas, macarons, pasteles pequeños y golosinas.</li>
+          <li>Pastelitos, palmeras de chocolate, galletas decoradas y macarons.</li>
+          <li>Golosinas presentadas con la estética de la comunión.</li>
           <li>Algo fresco, como fruta, para equilibrar.</li>
           <li>Dulces identificados para niños con alergias.</li>
         </ul>
@@ -196,7 +169,7 @@ const meta = getPageMeta('/comuniones');
         <div class="card" data-reveal>
           <span class="card__meta">Experiencias</span>
           <h3>Corners y momentos especiales</h3>
-          <p>Candy bar, mesa dulce, estaciones de aperitivos o rincones pensados para grandes y pequeños.</p>
+          <p>Candy bar (mesa dulce), estaciones de aperitivos o rincones pensados para grandes y pequeños.</p>
         </div>
         <div class="card" data-reveal>
           <span class="card__meta">Recuerdos</span>

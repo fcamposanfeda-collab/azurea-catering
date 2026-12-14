@@ -1,0 +1,31 @@
+---
+import { corners } from '../../data/menus';
+
+interface Props {
+  title: string;
+  lead?: string;
+}
+
+const { title, lead } = Astro.props;
+---
+
+<section class="section section--dark" aria-labelledby="corners-title">
+  <div class="container">
+    <div class="section-header section-header--center" data-reveal>
+      <span class="eyebrow">Corners</span>
+      <h2 id="corners-title">{title}</h2>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+    <div class="grid grid--3">
+      {
+        corners.map((corner, index) => (
+          <div class="card card--dark" data-reveal>
+            <span class="card__number">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{corner.title}</h3>
+            <p>{corner.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

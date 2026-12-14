@@ -7,6 +7,9 @@ import FaqSection from '../components/sections/FaqSection.astro';
 import Reviews from '../components/sections/Reviews.astro';
 import DossierDownload from '../components/sections/DossierDownload.astro';
 import { celebrationFaqs } from '../data/faqs';
+import MenuExamples from '../components/sections/MenuExamples.astro';
+import Corners from '../components/sections/Corners.astro';
+import { cocktailMenus } from '../data/menus';
 import { getPageMeta } from '../data/pages-meta';
 import { routes } from '../data/routes';
 
@@ -115,6 +118,16 @@ const meta = getPageMeta('/celebraciones');
   <DossierDownload />
 
   <Reviews />
+
+  <MenuExamples
+    id="celebraciones-coctel"
+    eyebrow="Cócteles"
+    title="Cócteles para celebraciones privadas"
+    lead="Dos ejemplos reales de cóctel para cumpleaños, aniversarios y fiestas privadas. Se combinan, se amplían o se ajustan al número de invitados y al presupuesto."
+    menus={cocktailMenus}
+  />
+
+  <Corners title="Corners para dar vida a la fiesta" />
 
   <FaqSection title="Preguntas frecuentes sobre catering para celebraciones" items={celebrationFaqs} />
 

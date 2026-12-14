@@ -1811,3 +1811,13 @@ h2 + .lead {
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
+
+/* Notas bajo los menús de ejemplo y párrafos tras listas. */
+.card .muted {
+  margin-top: 0.9rem;
+  font-style: italic;
+}
+
+.feature-list + p {
+  margin-top: 1rem;
+}

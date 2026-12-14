@@ -15,12 +15,12 @@ export const pagesMeta = {
   '/bodas': {
     title: `Catering de bodas y banquetes en ${local.city} | ${site.name}`,
     description:
-      'Catering y banquetes de boda en Ciudad Real y fincas a una hora: cóctel, banquete o mixto, de 30 a 500 invitados. Referencia orientativa: unos 100 €/invitado.',
+      'Catering y banquetes de boda en Ciudad Real y fincas a una hora: cóctel, banquete o mixto, de 30 a 500 invitados. Menús de boda desde 80 €/invitado.',
   },
   '/comuniones': {
     title: `Catering y menú de comunión en ${local.city} | ${site.name}`,
     description:
-      'Menús de comunión para adultos y niños, mesa dulce y servicio en casa, jardín o salón en Ciudad Real y alrededores. Presupuesto a medida, desde 25 €/persona.',
+      'Menús de comunión para adultos y niños, mesa dulce y servicio en casa, jardín o salón en Ciudad Real y alrededores. Presupuesto a medida, desde 30 €/persona.',
   },
   '/eventos': {
     title: `Catering para eventos en ${local.city} | ${site.name}`,
