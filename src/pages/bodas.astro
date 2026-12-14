@@ -6,6 +6,9 @@ import BudgetCallout from '../components/ui/BudgetCallout.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
 import Reviews from '../components/sections/Reviews.astro';
 import BlogGuides from '../components/sections/BlogGuides.astro';
+import MenuExamples from '../components/sections/MenuExamples.astro';
+import Corners from '../components/sections/Corners.astro';
+import { weddingDishes } from '../data/menus';
 import { zones, zonePath } from '../data/zones';
 import { weddingFaqs } from '../data/faqs';
 import { getPageMeta } from '../data/pages-meta';
@@ -138,6 +141,19 @@ const meta = getPageMeta('/bodas');
       />
     </div>
   </section>
+
+  <MenuExamples
+    id="bodas-cocina"
+    eyebrow="Nuestra cocina"
+    title="Cocina manchega con una mirada actual"
+    lead="Partimos del producto de nuestra tierra y de sus vinos, y lo reinterpretamos con una presentación cuidada y elegante. Estos platos salen de una de nuestras propuestas reales; cada menú de boda se diseña a medida."
+    menus={weddingDishes}
+  />
+
+  <Corners
+    title="Corners para el cóctel y la fiesta"
+    lead="Espacios a la vista donde el producto es el protagonista. Se eligen según el estilo de la boda y el número de invitados."
+  />
 
   <section class="section section--cream" aria-labelledby="bodas-proceso">
     <div class="container">

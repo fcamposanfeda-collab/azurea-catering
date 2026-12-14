@@ -1,0 +1,45 @@
+---
+import type { MenuExample } from '../../data/menus';
+
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  menus: MenuExample[];
+  footnote?: string;
+  tone?: 'cream' | 'plain';
+}
+
+const { id, eyebrow, title, lead, menus, footnote, tone = 'cream' } = Astro.props;
+const cols = menus.length >= 3 ? 'grid--3' : 'grid--2';
+---
+
+<section class={tone === 'cream' ? 'section section--cream' : 'section'} aria-labelledby={id}>
+  <div class="container">
+    <div class="section-header section-header--center" data-reveal>
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 id={id}>{title}</h2>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+    <div class={`grid ${cols}`}>
+      {
+        menus.map((menu) => (
+          <div class="card" data-reveal>
+            <span class="card__meta">{menu.label}</span>
+            <h3>{menu.title}</h3>
+            <ul class="feature-list">
+              {menu.items.map((item) => (
+                <li>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            {menu.note && <p class="muted">{menu.note}</p>}
+          </div>
+        ))
+      }
+    </div>
+    {footnote && <p class="place-note" data-reveal set:html={footnote} />}
+  </div>
+</section>
