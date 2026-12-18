@@ -89,8 +89,20 @@ const slides = [
     </ul>
   </div>
 
-  <div class="services-carousel__dots" data-carousel-dots aria-hidden="true">
-    {slides.map((_, index) => <span class:list={['services-carousel__dot', { 'is-active': index === 0 }]} />)}
+  <div class="services-carousel__dots" data-carousel-dots role="group" aria-label="Elegir servicio">
+    {
+      slides.map((slide, index) => (
+        <button
+          type="button"
+          class:list={['services-carousel__dot', { 'is-active': index === 0 }]}
+          aria-label={`Ver ${slide.title}`}
+          aria-current={index === 0 ? 'true' : undefined}
+          data-carousel-dot={index}
+        >
+          <span aria-hidden="true" />
+        </button>
+      ))
+    }
   </div>
 </section>
 
@@ -98,14 +110,21 @@ const slides = [
   const track = document.querySelector<HTMLElement>('[data-carousel-track]');
   if (track) {
     const slides = Array.from(track.children) as HTMLElement[];
-    const dots = Array.from(document.querySelectorAll<HTMLElement>('[data-carousel-dots] span'));
+    const dotsBar = document.querySelector<HTMLElement>('[data-carousel-dots]');
+    const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]'));
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth';
     const stepSize = () => slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || '0');
     const maxScroll = () => track.scrollWidth - track.clientWidth;
     const atEnd = () => track.scrollLeft >= maxScroll() - 8;
 
+    // Mientras se navega con la barra de puntos se quita el ajuste magnético para que el recorrido sea continuo;
+    // vuelve en cuanto se usan las flechas o se desliza el propio carrusel.
+    const snapOn = () => track.style.removeProperty('scroll-snap-type');
+    const snapOff = () => track.style.setProperty('scroll-snap-type', 'none');
+
     const step = (dir: number) => {
+      snapOn();
       if (dir > 0 && atEnd()) track.scrollTo({ left: 0, behavior });
       else if (dir < 0 && track.scrollLeft <= 8) track.scrollTo({ left: maxScroll(), behavior });
       else track.scrollBy({ left: dir * stepSize(), behavior });
@@ -124,17 +143,95 @@ const slides = [
     document.querySelector('[data-carousel-prev]')?.addEventListener('click', () => { userStop(); step(-1); });
     document.querySelector('[data-carousel-next]')?.addEventListener('click', () => { userStop(); step(1); });
     ['pointerdown', 'touchstart', 'wheel', 'focusin'].forEach((ev) => track.addEventListener(ev, userStop, { passive: true }));
+    ['pointerdown', 'touchstart', 'wheel'].forEach((ev) => track.addEventListener(ev, snapOn, { passive: true }));
     track.addEventListener('mouseenter', stop);
     track.addEventListener('mouseleave', start);
+
+    // Posición de cada punto en el recorrido. Si cada tarjeta puede quedar alineada a la izquierda (móvil),
+    // el punto lleva justo a su tarjeta; si no (pantallas anchas, varias tarjetas a la vez), el recorrido se
+    // reparte a partes iguales para que todos los puntos sirvan.
+    const offsetOf = (i: number) => slides[i].offsetLeft - slides[0].offsetLeft;
+    const cardMode = () => dots.length < 2 || offsetOf(dots.length - 2) < maxScroll() - 8;
+    const targetOf = (i: number) => {
+      const max = maxScroll();
+      if (cardMode()) return i === dots.length - 1 ? max : Math.min(offsetOf(i), max);
+      return (max * i) / Math.max(dots.length - 1, 1);
+    };
+    const activeIndex = () => {
+      let best = 0;
+      let dist = Infinity;
+      dots.forEach((_, j) => {
+        const d = Math.abs(track.scrollLeft - targetOf(j));
+        if (d < dist) { dist = d; best = j; }
+      });
+      return best;
+    };
 
     let raf = 0;
     track.addEventListener('scroll', () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const i = atEnd() ? slides.length - 1 : Math.round(track.scrollLeft / stepSize());
-        dots.forEach((d, j) => d.classList.toggle('is-active', j === i));
+        const i = activeIndex();
+        dots.forEach((d, j) => {
+          d.classList.toggle('is-active', j === i);
+          if (j === i) d.setAttribute('aria-current', 'true');
+          else d.removeAttribute('aria-current');
+        });
       });
     }, { passive: true });
+
+    // Barra de puntos: pulsar un punto lleva a su tarjeta y arrastrar sobre la barra recorre todas.
+    const goTo = (i: number, b: ScrollBehavior = behavior) => {
+      if (cardMode()) snapOn();
+      else snapOff();
+      track.scrollTo({ left: targetOf(i), behavior: b });
+    };
+    const indexAt = (clientX: number) => {
+      let best = 0;
+      let dist = Infinity;
+      dots.forEach((d, j) => {
+        const r = d.getBoundingClientRect();
+        const dd = Math.abs(clientX - (r.left + r.width / 2));
+        if (dd < dist) { dist = dd; best = j; }
+      });
+      return best;
+    };
+
+    dots.forEach((d, j) => {
+      // El ratón y el dedo se gestionan en la barra (pointerdown); el click cubre Intro/Espacio del teclado.
+      d.addEventListener('click', (e) => { if (e.detail === 0) { userStop(); goTo(j); } });
+      d.addEventListener('keydown', (e) => {
+        const k = e.key;
+        const next = k === 'ArrowRight' ? j + 1 : k === 'ArrowLeft' ? j - 1 : k === 'Home' ? 0 : k === 'End' ? dots.length - 1 : -1;
+        if (next < 0 || next >= dots.length) return;
+        e.preventDefault();
+        userStop();
+        dots[next].focus();
+        goTo(next);
+      });
+    });
+
+    if (dotsBar) {
+      let dragging = false;
+      let last = -1;
+      dotsBar.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        last = -1;
+        userStop();
+        dotsBar.setPointerCapture(e.pointerId);
+        dotsBar.classList.add('is-dragging');
+        last = indexAt(e.clientX);
+        goTo(last);
+      });
+      dotsBar.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const i = indexAt(e.clientX);
+        if (i !== last) { last = i; goTo(i); }
+      });
+      const end = () => { dragging = false; dotsBar.classList.remove('is-dragging'); };
+      dotsBar.addEventListener('pointerup', end);
+      dotsBar.addEventListener('pointercancel', end);
+    }
 
     new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()), { threshold: 0.4 }).observe(track);
   }
