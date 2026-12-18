@@ -45,9 +45,8 @@ export const serviceCards = [
 ];
 
 export const formats = [
-  'Cóctel con aperitivos fríos y calientes',
+  'Cóctel y estaciones gastronómicas',
   'Menú servido en mesa',
-  'Buffet y estaciones gastronómicas',
   'Dulces, mesas de postres y detalles finales',
   'Servicio integral con montaje y coordinación',
   'Personalización de temática, decoración y corners especiales',
