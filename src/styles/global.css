@@ -2426,3 +2426,177 @@ h2 + .lead {
     border-width: 0.5rem;
   }
 }
+
+/* Cabecera de las páginas de servicio con foto real: arriba en móvil, a la derecha en ordenador. */
+.page-hero--photo {
+  padding-block: 0 clamp(3rem, 8vw, 6rem);
+}
+
+.page-hero__grid {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.page-hero__media {
+  order: -1;
+  margin: 0 calc(var(--container-pad, 1.25rem) * -1);
+  overflow: hidden;
+}
+
+.page-hero__media img {
+  display: block;
+  width: 100%;
+  height: clamp(15rem, 52vw, 24rem);
+  object-fit: cover;
+}
+
+@media (min-width: 960px) {
+  .page-hero--photo {
+    padding-block: clamp(4rem, 8vw, 6.5rem);
+  }
+
+  .page-hero--photo h1 {
+    font-size: clamp(2.4rem, 3.6vw, 3.5rem);
+  }
+
+  .page-hero__grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .page-hero__media {
+    order: 0;
+    margin: 0;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .page-hero__media img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 36rem;
+  }
+}
+
+/* Opiniones: carrusel deslizable en móvil y rejilla de tres columnas en ordenador. */
+.reviews-track {
+  display: flex;
+  gap: 1rem;
+  margin-inline: -1.25rem;
+  padding: 0.5rem 1.25rem 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+  scrollbar-width: thin;
+}
+
+.reviews-track .review-card {
+  flex: 0 0 min(84%, 22rem);
+  scroll-snap-align: start;
+}
+
+.reviews-track .review-card blockquote {
+  font-size: 1.08rem;
+}
+
+.review-card__source {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+@media (min-width: 900px) {
+  .reviews-track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+/* Franja de fotos reales en la portada: deslizable en móvil, rejilla en ordenador. */
+.food-strip__track {
+  display: flex;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0.25rem 1.25rem 1rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+  scrollbar-width: thin;
+}
+
+.food-strip__track li {
+  flex: 0 0 min(72%, 20rem);
+  scroll-snap-align: start;
+}
+
+.food-strip__track img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.food-strip__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .food-strip__track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(100%, var(--container-max));
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    overflow: visible;
+  }
+
+  .food-strip__track img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Precio orientativo en las tarjetas de servicios de la portada. */
+.services-carousel__price {
+  display: inline-block;
+  margin-top: 0.15rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: #f3dfb4;
+}
+
+/* Zona de servicio plegada en la portada. */
+.area-more {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.area-more > summary {
+  display: inline-flex;
+  cursor: pointer;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.area-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.area-more[open] > summary {
+  margin-bottom: 1.5rem;
+}

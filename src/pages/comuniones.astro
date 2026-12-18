@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
+import PageHeroPhoto from '../components/ui/PageHeroPhoto.astro';
 import SplitPhoto from '../components/ui/SplitPhoto.astro';
 import BudgetCallout from '../components/ui/BudgetCallout.astro';
 import DossierDownload from '../components/sections/DossierDownload.astro';
@@ -18,8 +19,9 @@ const meta = getPageMeta('/comuniones');
 ---
 
 <BaseLayout title={meta.title} description={meta.description}>
-  <section class="page-hero">
-    <div class="container section-header" data-reveal>
+  <section class="page-hero page-hero--photo">
+    <div class="container page-hero__grid">
+    <div class="section-header" data-reveal>
       <span class="eyebrow">Comuniones</span>
       <h1>Catering y menú de comunión en Ciudad Real, para adultos y niños</h1>
       <p class="lead">
@@ -31,6 +33,8 @@ const meta = getPageMeta('/comuniones');
       <div class="cta-actions">
         <Button href={`${routes.contact}?evento=comunion`} size="lg">Solicitar propuesta</Button>
       </div>
+    </div>
+      <PageHeroPhoto src="/images/optimized/azurea-macarons.webp" alt="Macarons de colores en la mesa dulce de una comunión de Azurea" position="center" />
     </div>
   </section>
 
@@ -56,6 +60,8 @@ const meta = getPageMeta('/comuniones');
       />
     </div>
   </section>
+
+  <Reviews topic="comunion" />
 
   <MenuExamples
     id="menu-comunion"
@@ -209,8 +215,6 @@ const meta = getPageMeta('/comuniones');
       </div>
     </div>
   </section>
-  <Reviews />
-
   <BlogGuides category="Comuniones" title="Guías para organizar la comunión" />
 
   <FaqSection title="Catering de comunión en Ciudad Real: lo que más nos preguntan" items={communionFaqs} />

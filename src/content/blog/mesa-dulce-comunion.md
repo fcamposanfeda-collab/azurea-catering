@@ -1,5 +1,6 @@
 ---
 title: 'Mesa dulce para comunión: ideas que funcionan'
+seoTitle: 'Mesa dulce para comunión: ideas | Azurea Catering'
 description: 'Cómo montar una mesa dulce de comunión: qué poner, cuánta cantidad, temática, colores, ubicación, niños con alergias y cuándo encargarla.'
 pubDate: 2027-01-11
 category: Comuniones

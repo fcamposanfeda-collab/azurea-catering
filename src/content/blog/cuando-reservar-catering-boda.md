@@ -1,5 +1,6 @@
 ---
 title: 'Cuándo reservar el catering de la boda: calendario de los 12 meses previos'
+seoTitle: 'Cuándo reservar el catering de la boda | Azurea'
 description: 'Cuándo contratar el catering de tu boda y qué hacer cada mes: reserva, prueba de menú, número de invitados, menús especiales y últimos detalles.'
 pubDate: 2027-01-18
 category: Bodas

@@ -1,5 +1,6 @@
 ---
 title: 'Cóctel o banquete en la boda: ventajas de cada uno'
+seoTitle: 'Cóctel o banquete en la boda: ventajas | Azurea'
 description: 'Diferencias entre una boda con cóctel y una con banquete sentado: ambiente, horarios, espacio, invitados y precio, y cuándo conviene el formato mixto.'
 pubDate: 2026-12-28
 category: Bodas

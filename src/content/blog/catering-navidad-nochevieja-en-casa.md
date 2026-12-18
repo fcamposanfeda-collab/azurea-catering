@@ -1,5 +1,6 @@
 ---
 title: 'Catering para Navidad y Nochevieja en casa: cómo organizarlo'
+seoTitle: 'Catering de Navidad y Nochevieja en casa | Azurea'
 description: 'Cómo organizar una comida o cena de Navidad o Nochevieja en casa con catering en Ciudad Real: formato, menú, cantidades, horarios y qué pedir con antelación.'
 pubDate: 2026-12-14
 category: Celebraciones

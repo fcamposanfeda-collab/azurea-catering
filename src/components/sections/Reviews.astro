@@ -1,5 +1,13 @@
 ---
-import { googleReviewUrl, reviews, reviewsSource } from '../../data/reviews';
+import { googleReviewUrl, reviewsFor, reviewsSource, type ReviewTopic } from '../../data/reviews';
+
+interface Props {
+  /** Pone primero las opiniones de este tipo de evento. */
+  topic?: ReviewTopic;
+}
+
+const { topic } = Astro.props;
+const items = reviewsFor(topic);
 ---
 
 <section class="section" aria-labelledby="opiniones-title">
@@ -8,18 +16,19 @@ import { googleReviewUrl, reviews, reviewsSource } from '../../data/reviews';
       <span class="eyebrow">Opiniones</span>
       <h2 id="opiniones-title">Lo que dicen quienes ya lo han celebrado con nosotros</h2>
       <p class="lead">
-        <strong>{reviewsSource.rating} de 5</strong> en {reviewsSource.name}, con {reviewsSource.count} opiniones
-        de bodas y comuniones.
+        <strong>{reviewsSource.rating} de 5</strong> en {reviewsSource.name} y opiniones de cinco estrellas en
+        Google, de bodas, comuniones y eventos.
       </p>
     </div>
-    <div class="grid grid--4">
+    <div class="reviews-track" role="list">
       {
-        reviews.map((review) => (
-          <figure class="review-card" data-reveal>
+        items.map((review) => (
+          <figure class="review-card" role="listitem" data-reveal>
             <span class="review-card__stars" aria-label="5 de 5 estrellas">★★★★★</span>
-            <blockquote>«{review.title}»</blockquote>
+            <blockquote>«{review.text}»</blockquote>
             <figcaption>
-              <strong>{review.name}</strong> · {review.event}, {review.date}
+              <strong>{review.name}</strong> · {review.event ? `${review.event}, ` : ''}{review.date}
+              <span class="review-card__source">Opinión en {review.source}</span>
             </figcaption>
           </figure>
         ))

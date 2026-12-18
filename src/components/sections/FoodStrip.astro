@@ -1,0 +1,45 @@
+---
+import { srcsetFor } from '../../utils/responsive';
+import { routes } from '../../data/routes';
+
+/** Fotos reales de eventos de Azurea (ya publicadas en la web). */
+const photos = [
+  { src: '/images/optimized/azurea-detalle.webp', alt: 'Bocado de autor con reducción servido en un evento de Azurea' },
+  { src: '/images/optimized/azurea-aperitivos.webp', alt: 'Bandeja de aperitivos en cucharitas preparada por Azurea' },
+  { src: '/images/optimized/azurea-estacion-quesos.webp', alt: 'Estación de quesos y aperitivos de Azurea en un patio' },
+  { src: '/images/optimized/azurea-macarons.webp', alt: 'Macarons de colores en la mesa dulce de Azurea' },
+  { src: '/images/optimized/azurea-brochetas-salmon.webp', alt: 'Brochetas de salmón preparadas al momento por Azurea' },
+  { src: '/images/optimized/azurea-banderillas-encurtidos.webp', alt: 'Banderillas y encurtidos del rincón del vermut de Azurea' },
+];
+---
+
+<section class="section food-strip" aria-labelledby="food-strip-title">
+  <div class="container">
+    <div class="section-header section-header--center" data-reveal>
+      <span class="eyebrow">De nuestra cocina</span>
+      <h2 id="food-strip-title">Así se ven nuestros eventos</h2>
+      <p class="lead">Fotos reales de bodas, comuniones y celebraciones que hemos servido.</p>
+    </div>
+  </div>
+  <ul class="food-strip__track" aria-label="Fotos de platos y montajes de Azurea">
+    {
+      photos.map((photo) => (
+        <li>
+          <img
+            src={photo.src}
+            srcset={srcsetFor(photo.src)}
+            sizes="(min-width: 1080px) 30vw, (min-width: 640px) 45vw, 72vw"
+            alt={photo.alt}
+            width="1400"
+            height="1050"
+            loading="lazy"
+            decoding="async"
+          />
+        </li>
+      ))
+    }
+  </ul>
+  <div class="container food-strip__cta" data-reveal>
+    <a class="btn btn--outline btn--md" href={routes.services}>Ver todos los servicios</a>
+  </div>
+</section>

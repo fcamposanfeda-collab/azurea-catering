@@ -7,6 +7,7 @@ import ServiceArea from '../components/sections/ServiceArea.astro';
 import Reviews from '../components/sections/Reviews.astro';
 import HeroSlider from '../components/sections/HeroSlider.astro';
 import ServicesCarousel from '../components/sections/ServicesCarousel.astro';
+import FoodStrip from '../components/sections/FoodStrip.astro';
 import { getPageMeta } from '../data/pages-meta';
 import { routes } from '../data/routes';
 import { contact } from '../data/site';
@@ -33,7 +34,7 @@ import { halfColumnSizes, srcsetFor } from '../utils/responsive';
 
   <Reviews />
 
-  <ServiceArea faq />
+  <FoodStrip />
 
   <BudgetSection />
 
@@ -112,6 +113,8 @@ import { halfColumnSizes, srcsetFor } from '../utils/responsive';
       </div>
     </div>
   </section>
+
+  <ServiceArea faq compact />
 
   <section class="section" id="disena-tu-evento">
     <div class="container">

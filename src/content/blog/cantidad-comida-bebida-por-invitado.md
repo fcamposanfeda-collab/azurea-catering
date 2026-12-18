@@ -1,5 +1,6 @@
 ---
 title: 'Cantidad de comida por invitado: cuánta comida y bebida calcular en un evento'
+seoTitle: 'Cuánta comida y bebida calcular por invitado | Azurea'
 description: 'Cantidad de comida y bebida por invitado en un cóctel, una comida en mesa o una celebración: bocados, raciones, postre, agua, vino y cerveza, con tablas orientativas.'
 pubDate: 2027-02-08
 category: Consejos

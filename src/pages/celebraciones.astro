@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
+import PageHeroPhoto from '../components/ui/PageHeroPhoto.astro';
 import SplitPhoto from '../components/ui/SplitPhoto.astro';
 import BudgetCallout from '../components/ui/BudgetCallout.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
@@ -17,8 +18,9 @@ const meta = getPageMeta('/celebraciones');
 ---
 
 <BaseLayout title={meta.title} description={meta.description}>
-  <section class="page-hero">
-    <div class="container section-header" data-reveal>
+  <section class="page-hero page-hero--photo">
+    <div class="container page-hero__grid">
+    <div class="section-header" data-reveal>
       <h1>
         <span class="hero__kicker">Catering para cumpleaños y celebraciones en Ciudad Real</span>
         Tu fiesta en casa o en finca, sin preocupaciones
@@ -32,6 +34,8 @@ const meta = getPageMeta('/celebraciones');
         <Button href={`${routes.contact}?evento=celebracion`} size="lg">Pedir presupuesto</Button>
         <Button href="#dossier" variant="outline" size="lg">Descargar dossier</Button>
       </div>
+    </div>
+      <PageHeroPhoto src="/images/optimized/azurea-mesa-exterior.webp" alt="Mesa de aperitivos al aire libre en una celebración de Azurea" position="60% 70%" />
     </div>
   </section>
 
@@ -57,6 +61,8 @@ const meta = getPageMeta('/celebraciones');
       />
     </div>
   </section>
+
+  <Reviews topic="evento" />
 
   <section class="section section--cream">
     <div class="container">
@@ -116,8 +122,6 @@ const meta = getPageMeta('/celebraciones');
   </section>
 
   <DossierDownload />
-
-  <Reviews />
 
   <MenuExamples
     id="celebraciones-coctel"

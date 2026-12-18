@@ -1,5 +1,6 @@
 ---
 title: 'Boda en finca con catering externo: checklist para no olvidar nada'
+seoTitle: 'Boda en finca con catering externo: checklist | Azurea'
 description: 'Todo lo que hay que confirmar con la finca y con el catering antes de una boda en finca en Ciudad Real: cocina, luz, agua, mobiliario, horarios y plan B.'
 pubDate: 2026-11-30
 category: Bodas
