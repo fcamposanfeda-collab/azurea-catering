@@ -12,7 +12,7 @@ export const budgetApproach = {
     },
     {
       title: 'Opciones para cada necesidad',
-      text: '¿Solo catering? ¿Algo sencillo y bien cuidado? ¿Un evento más elaborado? Diseñamos alternativas dentro de tu rango.',
+      text: '¿Solo catering o algo más completo? Lo diseñamos dentro de tu rango.',
     },
     {
       title: 'Libertad para elegir',

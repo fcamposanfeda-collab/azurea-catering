@@ -40,9 +40,7 @@ body {
   font-weight: 400;
   font-size: 1.125rem;
   color: var(--color-ink);
-  background:
-    radial-gradient(circle at top left, rgba(199, 168, 106, 0.12), transparent 28rem),
-    linear-gradient(180deg, var(--color-cream-soft), #f6ecdc 48%, var(--color-cream-soft));
+  background: linear-gradient(180deg, var(--color-cream-soft), #f6ecdc 48%, var(--color-cream-soft));
   line-height: 1.75;
   overflow-x: clip;
 }
@@ -117,9 +115,7 @@ p {
 }
 
 .section--cream {
-  background:
-    radial-gradient(circle at 92% 12%, rgba(199, 168, 106, 0.14), transparent 22rem),
-    linear-gradient(180deg, var(--color-cream), #f3e5d1);
+  background: linear-gradient(180deg, var(--color-cream), #f3e5d1);
 }
 
 .section--header {
@@ -132,10 +128,8 @@ p {
 
 .section--dark {
   color: var(--color-on-dark);
-  background:
-    radial-gradient(circle at 8% 16%, rgba(199, 168, 106, 0.28), transparent 34rem),
-    radial-gradient(circle at 86% 84%, rgba(244, 234, 220, 0.08), transparent 26rem),
-    linear-gradient(145deg, var(--color-ink-deep), #153c43);
+  background: linear-gradient(180deg, var(--color-ink-deep), #12343a);
+  border-top: 1px solid rgba(199, 168, 106, 0.35);
 }
 
 .eyebrow {
@@ -491,10 +485,7 @@ h2 + .lead {
   display: grid;
   align-items: center;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 74% 18%, rgba(199, 168, 106, 0.24), transparent 24rem),
-    radial-gradient(circle at 12% 82%, rgba(16, 47, 53, 0.08), transparent 26rem),
-    linear-gradient(135deg, var(--color-cream-soft), var(--color-cream));
+  background: linear-gradient(135deg, var(--color-cream-soft), var(--color-cream));
 }
 
 .hero::before {
@@ -703,12 +694,53 @@ h2 + .lead {
 }
 
 .banner {
-  padding: clamp(2rem, 5vw, 3.25rem);
+  position: relative;
+  padding: clamp(2.25rem, 5vw, 3.5rem);
   color: var(--color-on-dark);
-  background:
-    radial-gradient(circle at 86% 16%, rgba(199, 168, 106, 0.28), transparent 20rem),
-    linear-gradient(135deg, var(--color-ink), #1c4f58);
+  background: linear-gradient(180deg, var(--color-ink), var(--color-ink-deep));
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* Filete dorado interior en lugar del halo: más sobrio. */
+.banner::after {
+  content: '';
+  position: absolute;
+  inset: 0.85rem;
+  border: 1px solid rgba(199, 168, 106, 0.38);
+  border-radius: calc(var(--radius-lg) - 0.55rem);
+  pointer-events: none;
+}
+
+.banner > * {
+  position: relative;
+  z-index: 1;
+}
+
+.banner .grid--4 {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(199, 168, 106, 0.28);
+}
+
+.banner .grid--4 p {
+  color: rgba(255, 248, 236, 0.82);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.banner .grid--4 strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--color-gold);
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.banner .cta-actions {
+  margin-top: 2.25rem;
 }
 
 .banner h2 {
@@ -745,10 +777,7 @@ h2 + .lead {
 
 .page-hero {
   padding-block: clamp(4rem, 10vw, 7.5rem);
-  background:
-    radial-gradient(circle at 80% 0%, rgba(199, 168, 106, 0.22), transparent 24rem),
-    radial-gradient(circle at 8% 100%, rgba(16, 47, 53, 0.06), transparent 22rem),
-    linear-gradient(180deg, var(--color-cream), #f3e4ce);
+  background: linear-gradient(180deg, var(--color-cream), #f3e4ce);
 }
 
 .contact-layout {
@@ -1078,9 +1107,7 @@ h2 + .lead {
 
 .footer {
   color: var(--color-on-dark);
-  background:
-    radial-gradient(circle at 12% 14%, rgba(199, 168, 106, 0.2), transparent 24rem),
-    linear-gradient(160deg, var(--color-ink-deep), #0d292e 58%, #153c43);
+  background: linear-gradient(180deg, var(--color-ink-deep), #0d292e);
   padding-top: 4rem;
 }
 
@@ -2284,5 +2311,108 @@ h2 + .lead {
   .hero-slider__slide > .hero-slider__content > * {
     transition: none;
     transform: none;
+  }
+}
+
+/* Lista con título en línea propia (portada, «La esencia»). */
+.feature-list--titled {
+  gap: 1.35rem;
+}
+
+.feature-list--titled li::before {
+  margin-top: 0.7rem;
+}
+
+.feature-list--titled strong {
+  display: block;
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* Composición de dos fotos reales: principal y detalle superpuesto. */
+.photo-duo {
+  position: relative;
+  padding: 0 0 2.5rem 1.5rem;
+}
+
+.photo-duo figure {
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-ink);
+}
+
+.photo-duo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-duo__main {
+  position: relative;
+  height: 100%;
+  min-height: 22rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.photo-duo__main::after {
+  content: '';
+  position: absolute;
+  inset: 0.9rem;
+  border: 1px solid rgba(244, 234, 220, 0.5);
+  border-radius: calc(var(--radius-lg) - 0.6rem);
+  pointer-events: none;
+}
+
+.photo-duo__main img {
+  position: absolute;
+  inset: 0;
+}
+
+.photo-duo__inset {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 52%;
+  aspect-ratio: 4 / 3;
+  border: 0.4rem solid var(--color-cream-soft);
+  border-radius: var(--radius-md);
+  box-shadow: 0 18px 40px rgba(16, 47, 53, 0.22);
+}
+
+.budget .section-header .lead {
+  margin-inline: auto;
+}
+
+@media (min-width: 1080px) {
+  .place-note {
+    max-width: none;
+    white-space: nowrap;
+  }
+
+  .budget .section-header {
+    max-width: 66rem;
+  }
+
+  .budget__line {
+    display: block;
+  }
+
+  .split.split--duo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4.5rem;
+    align-items: stretch;
+  }
+
+  .photo-duo {
+    padding: 1.5rem 0 3.5rem 3rem;
+  }
+
+  .photo-duo__inset {
+    width: 44%;
+    border-width: 0.5rem;
   }
 }

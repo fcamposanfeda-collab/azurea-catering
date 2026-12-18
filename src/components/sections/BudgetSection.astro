@@ -2,11 +2,15 @@
 import { budgetApproach } from '../../data/content';
 ---
 
-<section class="section section--header">
+<section class="section section--header budget">
   <div class="container">
     <div class="section-header section-header--center" data-reveal>
       <span class="eyebrow">{budgetApproach.eyebrow}</span>
-      <h2>{budgetApproach.title}</h2>
+      <h2>
+        {budgetApproach.title.split(', ').map((part, index, all) => (
+          <span class="budget__line">{part}{index < all.length - 1 ? ', ' : ''}</span>
+        ))}
+      </h2>
       <p class="lead">{budgetApproach.lead}</p>
     </div>
     <div class="grid grid--3">

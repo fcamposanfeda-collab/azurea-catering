@@ -41,7 +41,6 @@ export const servicePlaces = [
   { name: 'Valdepeñas', province: 'Provincia de Ciudad Real' },
   { name: 'Tomelloso', province: 'Provincia de Ciudad Real' },
   { name: 'Alcázar de San Juan', province: 'Provincia de Ciudad Real' },
-  { name: 'Campo de Criptana', province: 'Provincia de Ciudad Real' },
   { name: 'Consuegra', province: 'Provincia de Toledo' },
   { name: 'Madridejos', province: 'Provincia de Toledo' },
 ] as const;
