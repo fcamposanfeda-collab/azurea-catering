@@ -1,7 +1,7 @@
 /**
  * Opiniones reales de clientes.
  * - bodas.net: titular de cada opinión, tal como aparece en la fuente.
- * - Google: texto visible de la reseña en el perfil de Google (captura facilitada por el titular el 18-12-2026).
+ * - Google: texto de la reseña en el panel de reseñas de Google (consultado el 18-12-2026 con permiso del titular).
  *   Cuando Google corta la reseña se termina con «…». Nombre de pila e inicial del apellido para proteger a los clientes.
  *   El mes es aproximado a partir de «Hace X» en la fecha de la captura.
  * Sin aggregateRating en el schema: solo se muestran como texto.
@@ -17,7 +17,7 @@ export const reviewsSource = {
 export const googleReviewUrl = 'https://share.google/S17M0XNJqaFKnoeoz';
 
 export type ReviewSource = 'bodas.net' | 'Google';
-export type ReviewTopic = 'boda' | 'comunion' | 'evento';
+export type ReviewTopic = 'boda' | 'comunion' | 'celebracion' | 'empresa' | 'evento';
 
 export interface Review {
   name: string;
@@ -27,6 +27,9 @@ export interface Review {
   topic: ReviewTopic;
   text: string;
 }
+
+/** Valoración en Google comprobada el 18-12-2026 (panel de reseñas de Google). Solo como texto, sin aggregateRating. */
+export const googleRating = { rating: '5/5', count: 31 };
 
 export const reviews: Review[] = [
   {
@@ -38,11 +41,11 @@ export const reviews: Review[] = [
     text: 'Gastronomía inolvidable y un servicio impecable en nuestra boda.',
   },
   {
-    name: 'Carmen G.',
-    date: 'octubre 2026',
+    name: 'Lucía S.',
+    date: 'noviembre 2026',
     source: 'Google',
     topic: 'evento',
-    text: '¡Un catering de 10! Todo estaba buenísimo, con una presentación muy cuidada y una calidad excelente. El servicio fue impecable, el personal muy atento…',
+    text: 'Una experiencia estupenda. Todo estaba delicioso, el servicio fue excelente y el trato inmejorable. Se nota el cariño y la profesionalidad en cada detalle. ¡Totalmente recomendable!',
   },
   {
     name: 'Inés R.',
@@ -53,11 +56,27 @@ export const reviews: Review[] = [
     text: 'Contamos con su servicio de catering para una comunión y no pudo salir mejor.',
   },
   {
-    name: 'Lucía S.',
+    name: 'Paco G.',
     date: 'noviembre 2026',
     source: 'Google',
     topic: 'evento',
-    text: 'Una experiencia estupenda. Todo estaba delicioso, el servicio fue excelente y el trato inmejorable. Se nota el cariño y la profesionalidad en cada detalle. ¡Totalmente recomendable!',
+    text: 'Comida riquísima, servicio impecable y un trato inmejorable. Todos los invitados encantados. ¡Repetiremos seguro!',
+  },
+  {
+    name: 'Noel C.',
+    date: 'noviembre 2026',
+    event: 'Evento familiar',
+    source: 'Google',
+    topic: 'celebracion',
+    text: 'Azurea cumplió todas mis expectativas para celebrar un evento familiar muy especial. El trato del personal fue excepcional y la calidad de sus productos es inmejorable. Sin duda volvería a contar con ellos.',
+  },
+  {
+    name: 'Ángel C.',
+    date: 'octubre 2026',
+    event: 'Empresa',
+    source: 'Google',
+    topic: 'empresa',
+    text: 'Un servicio impecable para nuestros eventos de empresa.',
   },
   {
     name: 'Mari',
@@ -68,18 +87,28 @@ export const reviews: Review[] = [
     text: 'Hicieron de nuestro día, un momento único.',
   },
   {
-    name: 'Alfonsa N.',
-    date: 'noviembre 2026',
+    name: 'Clara V.',
+    date: 'octubre 2026',
+    event: 'Bautizo',
     source: 'Google',
-    topic: 'evento',
-    text: 'Un servicio impecable. Buscaba calidad, profesionalidad y organización…',
+    topic: 'celebracion',
+    text: 'Realizan un trabajo excepcional. Confiamos en ellos para celebrar el bautizo de mi sobrino y todo fue de 10…',
   },
   {
-    name: 'Pablo',
+    name: 'Mari C.',
     date: 'noviembre 2026',
+    event: 'Cumpleaños',
     source: 'Google',
-    topic: 'evento',
-    text: '¡Totalmente recomendable! Contratamos este catering para nuestro evento y fue todo un acierto.',
+    topic: 'celebracion',
+    text: 'Los contraté para mi cumpleaños y ha sido todo un descubrimiento! Comida buenísima y servicio de 10. Muy recomendable.',
+  },
+  {
+    name: 'Antonio',
+    date: 'febrero 2026',
+    event: 'Comunión',
+    source: 'bodas.net',
+    topic: 'comunion',
+    text: 'Comunión de 10.',
   },
   {
     name: 'Belén',
@@ -90,12 +119,18 @@ export const reviews: Review[] = [
     text: 'Nuestra especial boda.',
   },
   {
-    name: 'Antonio',
-    date: 'febrero 2026',
-    event: 'Comunión',
-    source: 'bodas.net',
-    topic: 'comunion',
-    text: 'Comunión de 10.',
+    name: 'Francisco G.',
+    date: 'noviembre 2026',
+    source: 'Google',
+    topic: 'evento',
+    text: '¡Simplemente espectacular! Superaron todas nuestras expectativas. No tengo palabras para agradecer el trabajo de este catering. Desde el primer momento nos sentimos en las mejores manos.',
+  },
+  {
+    name: 'Marta L.',
+    date: 'noviembre 2026',
+    source: 'Google',
+    topic: 'evento',
+    text: 'Excelente servicio, profesionales y atentos de todo detalle. A parte, cercanos y súper amables. Súper recomendable.',
   },
 ];
 

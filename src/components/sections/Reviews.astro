@@ -1,5 +1,5 @@
 ---
-import { googleReviewUrl, reviewsFor, reviewsSource, type ReviewTopic } from '../../data/reviews';
+import { googleRating, googleReviewUrl, reviewsFor, reviewsSource, type ReviewTopic } from '../../data/reviews';
 
 interface Props {
   /** Pone primero las opiniones de este tipo de evento. */
@@ -16,8 +16,8 @@ const items = reviewsFor(topic);
       <span class="eyebrow">Opiniones</span>
       <h2 id="opiniones-title">Lo que dicen quienes ya lo han celebrado con nosotros</h2>
       <p class="lead">
-        <strong>{reviewsSource.rating} de 5</strong> en {reviewsSource.name} y opiniones de cinco estrellas en
-        Google, de bodas, comuniones y eventos.
+        <strong>{googleRating.rating}</strong> en Google con {googleRating.count} reseñas y
+        <strong>{reviewsSource.rating} de 5</strong> en {reviewsSource.name}: bodas, comuniones, bautizos, cumpleaños y empresas.
       </p>
     </div>
     <div class="reviews-track" role="list">
