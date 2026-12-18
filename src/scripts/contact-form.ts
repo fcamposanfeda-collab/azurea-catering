@@ -60,9 +60,12 @@ function buildMessage(data: FormData, formType: string) {
 
   return [
     `Tipo de evento: ${data.get('evento') ?? ''}`,
+    `Fecha aproximada: ${data.get('fecha') || 'No indicada'}`,
+    `Invitados aproximados: ${data.get('invitados') || 'No indicado'}`,
+    `Localidad o lugar: ${data.get('lugar') || 'No indicado'}`,
     '',
     'Detalles:',
-    `${data.get('mensaje') ?? ''}`,
+    `${data.get('mensaje') || 'Sin comentarios'}`,
     '',
     `Política de privacidad: ${data.get('privacidad') ?? 'No aceptada'}`,
   ].join('\n');
@@ -128,6 +131,13 @@ function initContactForms(accessKey: string) {
     const defaultLabel = submitButton?.textContent?.trim() ?? 'Enviar solicitud';
     const formType = form.dataset.formType ?? 'contact';
 
+    // Mide cuánta gente empieza el formulario, para compararlo con los envíos en Umami.
+    form.addEventListener(
+      'focusin',
+      () => window.umami?.track('Formulario empezado', { formulario: formType, pagina: window.location.pathname }),
+      { once: true },
+    );
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
 
@@ -188,6 +198,26 @@ function initContactForms(accessKey: string) {
     });
   });
 }
+
+/** Preselecciona el tipo de evento cuando se llega desde una página de servicio (/contacto/?evento=boda). */
+function preselectEventType() {
+  const slug = new URLSearchParams(window.location.search).get('evento');
+  if (!slug) return;
+  const valueBySlug: Record<string, string> = {
+    boda: 'Boda',
+    comunion: 'Comunión',
+    bautizo: 'Bautizo',
+    celebracion: 'Cumpleaños o celebración familiar',
+    empresa: 'Empresa',
+  };
+  const value = valueBySlug[slug];
+  if (!value) return;
+  document.querySelectorAll<HTMLSelectElement>('[data-evento-select]').forEach((select) => {
+    select.value = value;
+  });
+}
+
+preselectEventType();
 
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
 

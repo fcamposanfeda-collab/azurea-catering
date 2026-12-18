@@ -31,7 +31,7 @@ const meta = getPageMeta('/bodas');
       </p>
       <BudgetCallout />
       <div class="cta-actions">
-        <Button href={routes.contact} size="lg">Pedir presupuesto de boda</Button>
+        <Button href={`${routes.contact}?evento=boda`} size="lg">Pedir presupuesto de boda</Button>
         <Button href={routes.services} variant="outline" size="lg">Ver formatos</Button>
       </div>
     </div>
@@ -183,7 +183,7 @@ const meta = getPageMeta('/bodas');
         <div class="card" data-reveal><span class="card__number">04</span><h3>El día de la boda</h3><p>Montaje, servicio y coordinación para que vosotros solo tengáis que disfrutar.</p></div>
       </div>
       <div class="cta-actions cta-actions--center" data-reveal>
-        <Button href={routes.contact} size="lg">Pedir presupuesto de boda</Button>
+        <Button href={`${routes.contact}?evento=boda`} size="lg">Pedir presupuesto de boda</Button>
       </div>
     </div>
   </section>
@@ -231,7 +231,7 @@ const meta = getPageMeta('/bodas');
         </div>
       </div>
       <div class="cta-actions cta-actions--center" data-reveal>
-        <Button href={routes.contact} size="lg">Cuéntanos vuestra boda</Button>
+        <Button href={`${routes.contact}?evento=boda`} size="lg">Cuéntanos vuestra boda</Button>
         <Button href={routes.createEvent} variant="outline" size="lg">Crea otro tipo de evento</Button>
       </div>
     </div>
