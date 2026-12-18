@@ -37,6 +37,16 @@ export const pagesMeta = {
     description:
       'Catering para cumpleaños, aniversarios, bautizos y fiestas en casa o en finca en Ciudad Real y a una hora. Menú, camareros y montaje a tu medida.',
   },
+  '/bautizos': {
+    title: `Catering para bautizos en Ciudad Real | ${site.name}`,
+    description:
+      'Catering de bautizo en Ciudad Real y a una hora: aperitivo tras la iglesia, cóctel o comida en mesa, en casa, jardín, finca o salón. Desde 25 €/persona.',
+  },
+  '/coffee-break-empresas': {
+    title: `Coffee break para empresas en Ciudad Real | ${site.name}`,
+    description:
+      'Coffee break y desayunos de empresa en Ciudad Real y a una hora: jornadas, formaciones y reuniones. Montaje, servicio, recogida y factura a empresa.',
+  },
   '/crea-tu-evento': {
     title: `Eventos personalizados y temáticos | ${site.name}`,
     description:
@@ -86,6 +96,8 @@ export const breadcrumbLabels: Record<PagePath, string> = {
   '/eventos': 'Eventos',
   '/catering-empresas': 'Catering para empresas',
   '/celebraciones': 'Catering para celebraciones',
+  '/bautizos': 'Catering para bautizos',
+  '/coffee-break-empresas': 'Coffee break para empresas',
   '/crea-tu-evento': 'Crea tu evento',
   '/luxury-experiences': 'Luxury Experiences',
   '/sobre-azurea': 'Sobre Azurea',
