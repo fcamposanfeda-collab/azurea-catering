@@ -1,6 +1,6 @@
 ---
 title: 'Catering para bautizo en Ciudad Real: menú y organización paso a paso'
-seoTitle: 'Catering para bautizo en Ciudad Real | Azurea Catering'
+seoTitle: 'Cómo organizar el catering de un bautizo | Azurea'
 description: 'Cómo organizar el catering de un bautizo en Ciudad Real: formato, menú para adultos y niños, horarios, espacio, candy bar (mesa dulce) y cuándo reservar.'
 pubDate: 2027-02-01
 category: Celebraciones
@@ -85,4 +85,4 @@ Pensad en los horarios del bebé: si duerme a una hora fija, colocad la tarta y 
 
 Preparad la fecha y la hora de la ceremonia, el lugar de la celebración, el número aproximado de adultos y niños, el formato que os apetece, las alergias que conozcáis y cuánto queréis invertir. Con eso os preparamos opciones reales, desde un aperitivo sencillo hasta una celebración completa con decoración y candy bar (mesa dulce). El precio final siempre es personalizado, porque depende de la comida y los servicios que elijáis.
 
-Mira nuestro [catering para celebraciones](/celebraciones/) o [pídenos presupuesto](/contacto/) y cuéntanos cómo os imagináis el bautizo.
+Mira nuestro [catering para bautizos](/bautizos/) o [pídenos presupuesto](/contacto/) y cuéntanos cómo os imagináis el bautizo.

@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import PageHeroPhoto from '../components/ui/PageHeroPhoto.astro';
+import SplitPhoto from '../components/ui/SplitPhoto.astro';
+import BudgetCallout from '../components/ui/BudgetCallout.astro';
+import FaqSection from '../components/sections/FaqSection.astro';
+import Reviews from '../components/sections/Reviews.astro';
+import MenuExamples from '../components/sections/MenuExamples.astro';
+import Corners from '../components/sections/Corners.astro';
+import { baptismFaqs } from '../data/faqs';
+import { cocktailMenus } from '../data/menus';
+import { getPageMeta } from '../data/pages-meta';
+import { routes } from '../data/routes';
+
+const meta = getPageMeta('/bautizos');
+const contactUrl = `${routes.contact}?evento=bautizo`;
+---
+
+<BaseLayout title={meta.title} description={meta.description}>
+  <section class="page-hero page-hero--photo">
+    <div class="container page-hero__grid">
+      <div class="section-header" data-reveal>
+        <h1>
+          <span class="hero__kicker">Catering para bautizos en Ciudad Real</span>
+          Celebrad el bautizo con un catering a vuestra medida
+        </h1>
+        <p class="lead">
+          Preparamos el aperitivo después de la iglesia, el cóctel o la comida del bautizo en casa, en el jardín, en
+          una finca o en un salón de Ciudad Real y de localidades a alrededor de una hora. Llevamos la comida, el
+          servicio y el montaje, y lo recogemos todo al terminar.
+        </p>
+        <p class="lead"><strong>Desde 25 € por persona.</strong> El precio siempre es personalizado.</p>
+        <BudgetCallout />
+        <div class="cta-actions">
+          <Button href={contactUrl} size="lg">Pedir presupuesto de bautizo</Button>
+          <Button href="#bautizo-menus" variant="outline" size="lg">Ver ejemplos de menú</Button>
+        </div>
+      </div>
+      <PageHeroPhoto
+        src="/images/optimized/ilustracion-bautizo-celebracion.webp"
+        alt="Ilustración de una mesa de bautizo con tarta, patucos y globos"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div data-reveal>
+        <span class="eyebrow">Cómo lo hacemos</span>
+        <h2>El formato que mejor encaja con vuestro bautizo</h2>
+        <p class="lead">
+          Cada familia lo celebra a su manera. Os proponemos el formato según la hora de la ceremonia, el número
+          de invitados y el sitio.
+        </p>
+        <ul class="feature-list feature-list--titled">
+          <li>
+            <span><strong>Aperitivo después de la iglesia</strong>Unos bocados fríos y calientes con bebida, para un
+            bautizo corto y desenfadado.</span>
+          </li>
+          <li>
+            <span><strong>Cóctel largo</strong>Más variedad y algún plato contundente. Los invitados se mueven,
+            charlan y nadie está pendiente de la mesa.</span>
+          </li>
+          <li>
+            <span><strong>Comida servida en mesa</strong>Entrantes para compartir, principal y postre. Lo más cómodo
+            si hay muchos abuelos o la celebración se alarga.</span>
+          </li>
+        </ul>
+      </div>
+      <SplitPhoto
+        src="/images/optimized/ilustracion-bautizo-mesa-dulce.webp"
+        alt="Ilustración de una mesa dulce de bautizo con macarons y cupcakes"
+      />
+    </div>
+  </section>
+
+  <Reviews topic="celebracion" />
+
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">Todo incluido si lo necesitáis</span>
+        <h2>Pensado para mayores y pequeños</h2>
+      </div>
+      <div class="grid grid--3">
+        <div class="card" data-reveal>
+          <span class="card__meta">Niños</span>
+          <h3>Menú infantil</h3>
+          <p>Platos que gustan a los niños, servidos a su ritmo, para que los padres también disfruten.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__meta">Alergias</span>
+          <h3>Celíacos e intolerancias</h3>
+          <p>Opciones sin gluten, sin lactosa, vegetarianas o veganas, identificadas en el servicio.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__meta">Servicio</span>
+          <h3>Camareros, menaje y montaje</h3>
+          <p>Ponemos el equipo, el menaje y, si hace falta, el mobiliario. Al terminar lo recogemos todo.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__meta">Dulce</span>
+          <h3>Tarta y candy bar (mesa dulce)</h3>
+          <p>Un final dulce con la estética del bautizo: tarta, macarons, pastelitos y detalles a juego.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__meta">Lugar</span>
+          <h3>En casa, jardín, finca o salón</h3>
+          <p>Nos adaptamos al espacio que tengáis. Si no tiene cocina, llevamos lo necesario.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__meta">Zona</span>
+          <h3>Ciudad Real y a una hora</h3>
+          <p>Ciudad Real capital, Miguelturra, Almagro, Daimiel, Puertollano, Manzanares, Valdepeñas y más.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <MenuExamples
+    id="bautizo-menus"
+    eyebrow="Ejemplos reales"
+    title="Ideas de cóctel para un bautizo"
+    lead="Dos ejemplos reales de cóctel para celebraciones familiares. Se combinan, se amplían o se ajustan al número de invitados y al presupuesto."
+    menus={cocktailMenus}
+    tone="plain"
+  />
+
+  <Corners title="Corners para completar el bautizo" />
+
+  <FaqSection title="Catering de bautizo en Ciudad Real: lo que más nos preguntan" items={baptismFaqs} />
+
+  <section class="section section--cream">
+    <div class="container section-header section-header--center" data-reveal>
+      <h2>¿Cuándo es el bautizo?</h2>
+      <p class="lead">
+        Cuéntanos la fecha, el lugar y cuántos seréis, y te enviamos una propuesta a tu medida. También puedes
+        ver nuestro <a href={routes.celebrations}>catering para celebraciones</a> o el de
+        <a href={routes.communions}>comuniones</a>.
+      </p>
+      <div class="cta-actions cta-actions--center">
+        <Button href={contactUrl} size="lg">Pedir presupuesto</Button>
+        <Button href={routes.celebrations} variant="outline" size="lg">Otras celebraciones</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

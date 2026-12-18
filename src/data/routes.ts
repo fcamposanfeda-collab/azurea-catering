@@ -6,6 +6,8 @@ export const routes = {
   events: '/eventos/',
   business: '/catering-empresas/',
   celebrations: '/celebraciones/',
+  baptisms: '/bautizos/',
+  coffeeBreak: '/coffee-break-empresas/',
   createEvent: '/crea-tu-evento/',
   luxury: '/luxury-experiences/',
   about: '/sobre-azurea/',

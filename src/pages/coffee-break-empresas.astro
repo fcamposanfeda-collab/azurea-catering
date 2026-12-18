@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import PageHeroPhoto from '../components/ui/PageHeroPhoto.astro';
+import SplitPhoto from '../components/ui/SplitPhoto.astro';
+import BudgetCallout from '../components/ui/BudgetCallout.astro';
+import FaqSection from '../components/sections/FaqSection.astro';
+import Reviews from '../components/sections/Reviews.astro';
+import MenuExamples from '../components/sections/MenuExamples.astro';
+import { coffeeBreakFaqs } from '../data/faqs';
+import { businessMenus } from '../data/menus';
+import { getPageMeta } from '../data/pages-meta';
+import { routes } from '../data/routes';
+
+const meta = getPageMeta('/coffee-break-empresas');
+const contactUrl = `${routes.contact}?evento=empresa`;
+const coffeeMenus = businessMenus.filter((menu) => menu.label === 'Coffee break');
+---
+
+<BaseLayout title={meta.title} description={meta.description}>
+  <section class="page-hero page-hero--photo">
+    <div class="container page-hero__grid">
+      <div class="section-header" data-reveal>
+        <h1>
+          <span class="hero__kicker">Coffee break para empresas en Ciudad Real</span>
+          Pausas de café que no retrasan la jornada
+        </h1>
+        <p class="lead">
+          Coffee breaks, desayunos de trabajo y almuerzos ligeros para formaciones, jornadas, reuniones y
+          presentaciones en Ciudad Real y en localidades a alrededor de una hora. Montamos, reponemos y recogemos
+          sin que tengas que estar pendiente.
+        </p>
+        <p class="lead">Precio personalizado, por escrito y con factura a nombre de la empresa.</p>
+        <BudgetCallout />
+        <div class="cta-actions">
+          <Button href={contactUrl} size="lg">Pedir presupuesto de coffee break</Button>
+          <Button href={routes.business} variant="outline" size="lg">Otros eventos de empresa</Button>
+        </div>
+      </div>
+      <PageHeroPhoto
+        src="/images/optimized/ilustracion-coffee-break-tazas.webp"
+        alt="Ilustración de un coffee break con tazas de café, cruasanes y zumo"
+        position="58% center"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div data-reveal>
+        <span class="eyebrow">Cómo trabajamos</span>
+        <h2>Puntuales, discretos y con todo resuelto</h2>
+        <p class="lead">
+          Ajustamos cada pausa al programa de la jornada para que los asistentes coman bien y vuelvan a tiempo a
+          la sala.
+        </p>
+        <ul class="feature-list feature-list--titled">
+          <li>
+            <span><strong>Una o varias pausas</strong>Media mañana, almuerzo y pausa de tarde, cada una a su
+            hora.</span>
+          </li>
+          <li>
+            <span><strong>Montaje y reposición</strong>Llegamos antes de empezar, reponemos durante la pausa y lo
+            recogemos al terminar.</span>
+          </li>
+          <li>
+            <span><strong>Dulce, salado y saludable</strong>Bollería, salados, fruta y opciones sin gluten o sin
+            lactosa si las pides.</span>
+          </li>
+          <li>
+            <span><strong>Propuesta por escrito</strong>Precio cerrado y factura a nombre de la empresa.</span>
+          </li>
+        </ul>
+      </div>
+      <SplitPhoto
+        src="/images/optimized/ilustracion-coffee-break-pausa.webp"
+        alt="Ilustración de una pausa de café con termo, bandeja de mini sándwiches y reloj"
+      />
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">Para qué lo piden</span>
+        <h2>Coffee break para cada tipo de jornada</h2>
+      </div>
+      <div class="grid grid--3">
+        <div class="card" data-reveal>
+          <span class="card__meta">Formación</span>
+          <h3>Cursos y formaciones</h3>
+          <p>Pausas de café para grupos de formación en la empresa, en hoteles o en centros de formación.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__meta">Reuniones</span>
+          <h3>Juntas y reuniones de equipo</h3>
+          <p>Desayunos de trabajo y pausas para reuniones de dirección, consejos o visitas de clientes.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__meta">Jornadas</span>
+          <h3>Jornadas y congresos</h3>
+          <p>Varias pausas en el mismo día, con almuerzo incluido si la jornada es completa.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__meta">Presentaciones</span>
+          <h3>Presentaciones e inauguraciones</h3>
+          <p>Un café de bienvenida o un cóctel al final para cuidar la imagen ante clientes y prensa.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__meta">Instituciones</span>
+          <h3>Ayuntamientos y asociaciones</h3>
+          <p>Pausas para actos, jornadas técnicas y encuentros, con la factura y los datos que necesites.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__meta">Zona</span>
+          <h3>Ciudad Real y a una hora</h3>
+          <p>Ciudad Real, Puertollano, Valdepeñas, Manzanares, Tomelloso, Alcázar de San Juan y más.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <MenuExamples
+    id="coffee-menus"
+    eyebrow="Ejemplo real"
+    title="Así es un coffee break clásico"
+    lead="Un ejemplo de coffee break clásico. Se amplía o se ajusta al número de asistentes, a la duración de la jornada y al presupuesto."
+    menus={coffeeMenus}
+    tone="plain"
+  />
+
+  <Reviews topic="empresa" />
+
+  <FaqSection title="Coffee break para empresas en Ciudad Real: lo que más nos preguntan" items={coffeeBreakFaqs} />
+
+  <section class="section section--cream">
+    <div class="container section-header section-header--center" data-reveal>
+      <h2>¿Cuándo es la jornada?</h2>
+      <p class="lead">
+        Dinos la fecha, el horario, el lugar y cuántos asistentes seréis, y te enviamos la propuesta por escrito.
+        Para comidas, cenas de Navidad o cócteles, mira nuestro
+        <a href={routes.business}>catering para empresas</a>.
+      </p>
+      <div class="cta-actions cta-actions--center">
+        <Button href={contactUrl} size="lg">Pedir presupuesto</Button>
+        <Button href={routes.business} variant="outline" size="lg">Catering para empresas</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
