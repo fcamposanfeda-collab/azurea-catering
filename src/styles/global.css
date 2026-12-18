@@ -846,6 +846,16 @@ h2 + .lead {
   text-decoration: underline;
 }
 
+.contact-form__optional {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(16, 47, 53, 0.45);
+}
+
 .contact-form__honeypot {
   position: absolute;
   left: -9999px;

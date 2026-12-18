@@ -29,7 +29,7 @@ const meta = getPageMeta('/celebraciones');
       </p>
       <BudgetCallout />
       <div class="cta-actions">
-        <Button href={routes.contact} size="lg">Pedir presupuesto</Button>
+        <Button href={`${routes.contact}?evento=celebracion`} size="lg">Pedir presupuesto</Button>
         <Button href="#dossier" variant="outline" size="lg">Descargar dossier</Button>
       </div>
     </div>
@@ -136,7 +136,7 @@ const meta = getPageMeta('/celebraciones');
       <h2>¿Qué celebras y cuándo?</h2>
       <p class="lead">Cuéntanos el motivo, la fecha, el lugar y cuántos seréis, y te preparamos una propuesta a tu medida.</p>
       <div class="cta-actions cta-actions--center">
-        <Button href={routes.contact} size="lg">Pedir presupuesto</Button>
+        <Button href={`${routes.contact}?evento=celebracion`} size="lg">Pedir presupuesto</Button>
         <Button href={routes.business} variant="outline" size="lg">Catering para empresas</Button>
       </div>
     </div>

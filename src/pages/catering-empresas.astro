@@ -27,7 +27,7 @@ const meta = getPageMeta('/catering-empresas');
       </p>
       <BudgetCallout />
       <div class="cta-actions">
-        <Button href={routes.contact} size="lg">Pedir presupuesto para empresa</Button>
+        <Button href={`${routes.contact}?evento=empresa`} size="lg">Pedir presupuesto para empresa</Button>
       </div>
     </div>
   </section>
@@ -142,7 +142,7 @@ const meta = getPageMeta('/catering-empresas');
       <h2>¿Preparamos el próximo evento de tu empresa?</h2>
       <p class="lead">Cuéntanos fecha, número de asistentes y presupuesto, y te enviamos una propuesta a medida.</p>
       <div class="cta-actions cta-actions--center">
-        <Button href={routes.contact} size="lg">Pedir presupuesto</Button>
+        <Button href={`${routes.contact}?evento=empresa`} size="lg">Pedir presupuesto</Button>
         <Button href={routes.celebrations} variant="outline" size="lg">Celebraciones privadas</Button>
       </div>
     </div>
