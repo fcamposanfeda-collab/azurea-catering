@@ -1,7 +1,7 @@
 ---
 title: 'Mesa dulce para comunión: ideas que funcionan'
 description: 'Cómo montar una mesa dulce de comunión: qué poner, cuánta cantidad, temática, colores, ubicación, niños con alergias y cuándo encargarla.'
-pubDate: 2027-01-25
+pubDate: 2027-01-11
 category: Comuniones
 image: /images/optimized/blog-mesa-dulce-comunion.webp
 imageAlt: 'Ilustración de una mesa dulce de comunión con tarta, galletas, macarons, tarros de golosinas y guirnalda'
