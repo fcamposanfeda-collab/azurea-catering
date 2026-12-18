@@ -2600,3 +2600,35 @@ h2 + .lead {
 .area-more[open] > summary {
   margin-bottom: 1.5rem;
 }
+
+/* Apariciones en prensa (Sobre Azurea). */
+.press-list {
+  display: grid;
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.press-card {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.press-card h3 {
+  margin: 0;
+}
+
+.press-card p {
+  margin: 0;
+}
+
+.press-card__meta {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9a7a35;
+}
+
+.press-card a {
+  font-weight: 700;
+  text-decoration: underline;
+}

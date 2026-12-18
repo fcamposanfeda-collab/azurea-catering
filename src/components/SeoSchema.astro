@@ -1,4 +1,5 @@
 ---
+import { press } from '../data/press';
 import { brand } from '../data/brand';
 import { breadcrumbLabels, type PagePath } from '../data/pages-meta';
 import { serviceCards } from '../data/content';
@@ -60,6 +61,13 @@ const schema = {
       image: ogImage,
       logo: new URL('/icon-512.png', site.url).href,
       sameAs: site.sameAs,
+      subjectOf: press.map((item) => ({
+        '@type': 'NewsArticle',
+        headline: item.title,
+        datePublished: item.date,
+        url: item.url,
+        publisher: { '@type': 'Organization', name: item.outlet },
+      })),
       email: contact.email,
       telephone: contact.phone,
       description: site.description,
