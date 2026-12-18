@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
+import PageHeroPhoto from '../components/ui/PageHeroPhoto.astro';
 import SplitPhoto from '../components/ui/SplitPhoto.astro';
 import BudgetCallout from '../components/ui/BudgetCallout.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
@@ -18,8 +19,9 @@ const meta = getPageMeta('/bodas');
 ---
 
 <BaseLayout title={meta.title} description={meta.description}>
-  <section class="page-hero">
-    <div class="container section-header" data-reveal>
+  <section class="page-hero page-hero--photo">
+    <div class="container page-hero__grid">
+    <div class="section-header" data-reveal>
       <h1>
         <span class="hero__kicker">Catering para bodas en Ciudad Real</span>
         Un catering de boda pensado hasta el último detalle
@@ -34,6 +36,8 @@ const meta = getPageMeta('/bodas');
         <Button href={`${routes.contact}?evento=boda`} size="lg">Pedir presupuesto de boda</Button>
         <Button href={routes.services} variant="outline" size="lg">Ver formatos</Button>
       </div>
+    </div>
+      <PageHeroPhoto src="/images/optimized/azurea-champan-brindis.webp" alt="Camarero de Azurea sirviendo cava en el brindis de una boda" position="center 40%" />
     </div>
   </section>
 
@@ -59,6 +63,8 @@ const meta = getPageMeta('/bodas');
       </div>
     </div>
   </section>
+
+  <Reviews topic="boda" />
 
   <section class="section section--cream" aria-labelledby="bodas-zona">
     <div class="container">
@@ -236,8 +242,6 @@ const meta = getPageMeta('/bodas');
       </div>
     </div>
   </section>
-
-  <Reviews />
 
   <BlogGuides category="Bodas" title="Guías para organizar el catering de vuestra boda" />
 

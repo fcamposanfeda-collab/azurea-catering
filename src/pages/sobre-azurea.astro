@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
 import SplitPhoto from '../components/ui/SplitPhoto.astro';
 import PhotoGallery from '../components/ui/PhotoGallery.astro';
+import { press } from '../data/press';
 import BudgetCallout from '../components/ui/BudgetCallout.astro';
 import { getPageMeta } from '../data/pages-meta';
 import { brand } from '../data/brand';
@@ -49,6 +50,29 @@ const meta = getPageMeta('/sobre-azurea');
   <section class="section section--dark">
     <div class="container grid grid--3">
       {values.map((value) => <div class="card card--dark" data-reveal><h3>{value.title}</h3><p>{value.text}</p></div>)}
+    </div>
+  </section>
+
+  <section class="section section--cream" aria-labelledby="prensa-title">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">En prensa</span>
+        <h2 id="prensa-title">Lo que han contado de nosotros</h2>
+      </div>
+      <div class="press-list">
+        {
+          press.map((item) => (
+            <article class="card press-card" data-reveal>
+              <p class="press-card__meta">
+                {item.outlet} · <time datetime={item.date}>{item.dateLabel}</time>
+              </p>
+              <h3>{item.title}</h3>
+              <p>{item.summary}</p>
+              <a href={item.url} rel="noopener" target="_blank">Leer la noticia en {item.outlet}</a>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </section>
 

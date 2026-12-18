@@ -10,6 +10,8 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
+    /** Título para Google (etiqueta <title>), de 60 caracteres como máximo. Si falta, se usa «title | Azurea Catering». */
+    seoTitle: z.string().max(60).optional(),
     description: z.string().max(170),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),

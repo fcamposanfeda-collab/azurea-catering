@@ -55,7 +55,7 @@ const postingSchema = {
 ---
 
 <BaseLayout
-  title={`${post.data.title} | ${site.name}`}
+  title={post.data.seoTitle ?? `${post.data.title} | ${site.name}`}
   description={post.data.description}
   breadcrumbs={[
     { name: 'Blog', path: routes.blog },

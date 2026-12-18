@@ -1,5 +1,6 @@
 ---
 title: 'Boda en primavera en Ciudad Real: fechas, tiempo y plan B'
+seoTitle: 'Boda en primavera en Ciudad Real: fechas y plan B | Azurea'
 description: 'Cómo organizar una boda en primavera en Ciudad Real y La Mancha: qué meses elegir, qué tiempo esperar, plan B para la lluvia y el fresco, menú de temporada y reservas.'
 pubDate: 2027-02-22
 category: Bodas

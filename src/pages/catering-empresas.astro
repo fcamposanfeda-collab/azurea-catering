@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
+import Reviews from '../components/sections/Reviews.astro';
+import PageHeroPhoto from '../components/ui/PageHeroPhoto.astro';
 import SplitPhoto from '../components/ui/SplitPhoto.astro';
 import BudgetCallout from '../components/ui/BudgetCallout.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
@@ -14,8 +16,9 @@ const meta = getPageMeta('/catering-empresas');
 ---
 
 <BaseLayout title={meta.title} description={meta.description}>
-  <section class="page-hero">
-    <div class="container section-header" data-reveal>
+  <section class="page-hero page-hero--photo">
+    <div class="container page-hero__grid">
+    <div class="section-header" data-reveal>
       <h1>
         <span class="hero__kicker">Catering para empresas en Ciudad Real</span>
         Eventos de empresa a la altura de tu marca
@@ -29,6 +32,8 @@ const meta = getPageMeta('/catering-empresas');
       <div class="cta-actions">
         <Button href={`${routes.contact}?evento=empresa`} size="lg">Pedir presupuesto para empresa</Button>
       </div>
+    </div>
+      <PageHeroPhoto src="/images/optimized/azurea-barra-aperitivos.webp" alt="Invitado de un evento de empresa tomando aperitivos de la barra de Azurea" position="center" />
     </div>
   </section>
 
@@ -54,6 +59,8 @@ const meta = getPageMeta('/catering-empresas');
       </div>
     </div>
   </section>
+
+  <Reviews topic="empresa" />
 
   <section class="section section--cream">
     <div class="container">

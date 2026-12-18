@@ -1,5 +1,6 @@
 ---
 title: 'Cena de Navidad de empresa en Ciudad Real: cómo organizarla sin agobios'
+seoTitle: 'Cena de Navidad de empresa en Ciudad Real | Azurea'
 description: 'Fechas, formato, menú, presupuesto y factura: guía práctica para organizar la comida o cena de Navidad de tu empresa en Ciudad Real y alrededores.'
 pubDate: 2026-11-16
 category: Empresas

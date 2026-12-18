@@ -1,5 +1,6 @@
 ---
 title: 'Menús para celíacos y alérgicos en eventos: cómo hacerlo bien'
+seoTitle: 'Menús para celíacos y alérgicos en eventos | Azurea'
 description: 'Cómo organizar un menú sin gluten o para alérgicos en una boda, comunión o evento: qué preguntar a los invitados, qué exige la ley y cómo trabaja el catering.'
 pubDate: 2026-12-21
 category: Consejos

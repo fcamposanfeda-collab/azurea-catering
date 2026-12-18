@@ -1,5 +1,6 @@
 ---
 title: '¿Cuánto cuesta un catering de boda en Ciudad Real? Qué influye en el precio'
+seoTitle: 'Precio de un catering de boda en Ciudad Real | Azurea'
 description: 'Precio por invitado, qué entra en el menú, qué se paga aparte y cómo ajustar el presupuesto del catering de tu boda en Ciudad Real y alrededores.'
 pubDate: 2026-11-16
 category: Bodas

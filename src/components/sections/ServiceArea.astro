@@ -4,9 +4,11 @@ import { zones, zonePath } from '../../data/zones';
 
 interface Props {
   faq?: boolean;
+  /** Pliega la lista de localidades y zonas (portada) para que la página sea más corta. */
+  compact?: boolean;
 }
 
-const { faq = false } = Astro.props;
+const { faq = false, compact = false } = Astro.props;
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -33,6 +35,9 @@ const faqSchema = {
         cuéntanos el lugar y lo organizamos.
       </p>
     </div>
+    {compact ? (
+      <details class="area-more">
+        <summary>Ver localidades y zonas donde trabajamos</summary>
     <ul class="place-list" data-reveal>
       {servicePlaces.map((place) => <li>{place.name}</li>)}
     </ul>
@@ -51,6 +56,29 @@ const faqSchema = {
     <p class="place-note" data-reveal>
       También otros pueblos y fincas dentro de ese radio. Si queda un poco más lejos, pregúntanos.
     </p>
+      </details>
+    ) : (
+      <Fragment>
+    <ul class="place-list" data-reveal>
+      {servicePlaces.map((place) => <li>{place.name}</li>)}
+    </ul>
+    <div class="zone-nav" data-reveal>
+      <h3>Catering por zonas</h3>
+      <ul class="place-list zone-links">
+        {
+          zones.map((zone) => (
+            <li>
+              <a href={zonePath(zone)}>Catering en {zone.town}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <p class="place-note" data-reveal>
+      También otros pueblos y fincas dentro de ese radio. Si queda un poco más lejos, pregúntanos.
+    </p>
+      </Fragment>
+    )}
     {
       faq && (
         <div class="area-faq">

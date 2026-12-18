@@ -1,5 +1,6 @@
 ---
 title: 'Catering para bautizo en Ciudad Real: menú y organización paso a paso'
+seoTitle: 'Catering para bautizo en Ciudad Real | Azurea Catering'
 description: 'Cómo organizar el catering de un bautizo en Ciudad Real: formato, menú para adultos y niños, horarios, espacio, candy bar (mesa dulce) y cuándo reservar.'
 pubDate: 2027-02-01
 category: Celebraciones

@@ -1,5 +1,6 @@
 ---
 title: 'Menú de comunión: ideas para adultos y niños que funcionan'
+seoTitle: 'Menú de comunión para adultos y niños | Azurea Catering'
 description: 'Cómo plantear el menú de una comunión con adultos y niños: formatos, platos que gustan a todos, mesa dulce, alergias y cuándo reservar en Ciudad Real.'
 pubDate: 2026-11-23
 category: Comuniones

@@ -1,5 +1,6 @@
 ---
 title: 'Catering para pedida de mano en casa: menú y organización'
+seoTitle: 'Catering para pedida de mano en casa | Azurea Catering'
 description: 'Catering para pedida de mano en casa: formato, menú, brindis, número de invitados, espacio y qué reservar con antelación en Ciudad Real.'
 pubDate: 2027-02-15
 category: Celebraciones
