@@ -10,7 +10,6 @@ import ServicesCarousel from '../components/sections/ServicesCarousel.astro';
 import { getPageMeta } from '../data/pages-meta';
 import { routes } from '../data/routes';
 import { contact } from '../data/site';
-import SplitPhoto from '../components/ui/SplitPhoto.astro';
 import { formats, process, values } from '../data/content';
 
 const meta = getPageMeta('/');
@@ -39,7 +38,7 @@ import { halfColumnSizes, srcsetFor } from '../utils/responsive';
   <BudgetSection />
 
   <section class="section section--cream">
-    <div class="container split">
+    <div class="container split split--duo">
       <div data-reveal>
         <span class="eyebrow">La esencia</span>
         <h2>Una propuesta cuidada desde la primera conversación</h2>
@@ -47,15 +46,38 @@ import { halfColumnSizes, srcsetFor } from '../utils/responsive';
           Azurea combina cocina adaptable, presentación elegante y un servicio cercano para que el evento
           se sienta fluido de principio a fin.
         </p>
-        <ul class="feature-list">
-          {values.map((value) => <li><strong>{value.title}.</strong>&nbsp;{value.text}</li>)}
+        <ul class="feature-list feature-list--titled">
+          {values.map((value) => <li><span><strong>{value.title}</strong>{value.text}</span></li>)}
         </ul>
       </div>
-      <SplitPhoto
-        src="/images/optimized/azurea-mesa-exterior.webp"
-        alt="Mesa de aperitivos al aire libre en un evento de Azurea Catering"
-        position="center 74%"
-      />
+      <div class="photo-duo" data-reveal>
+        <figure class="photo-duo__main">
+          <img
+            src="/images/optimized/azurea-mesa-exterior.webp"
+            srcset={srcsetFor('/images/optimized/azurea-mesa-exterior.webp')}
+            sizes={halfColumnSizes}
+            alt="Mesa de aperitivos al aire libre en un evento de Azurea Catering"
+            width="1400"
+            height="1050"
+            loading="lazy"
+            decoding="async"
+            style="object-position: 62% 70%"
+          />
+        </figure>
+        <figure class="photo-duo__inset">
+          <img
+            src="/images/optimized/azurea-bandeja-servicio.webp"
+            srcset={srcsetFor('/images/optimized/azurea-bandeja-servicio.webp')}
+            sizes="(min-width: 1080px) 18rem, 45vw"
+            alt="Camarero de Azurea sirviendo una bandeja de aperitivos"
+            width="1400"
+            height="1050"
+            loading="lazy"
+            decoding="async"
+            style="object-position: 50% 60%"
+          />
+        </figure>
+      </div>
     </div>
   </section>
 
