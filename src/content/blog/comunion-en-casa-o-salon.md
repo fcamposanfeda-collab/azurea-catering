@@ -1,7 +1,7 @@
 ---
 title: 'Comunión en casa o en salón: cómo decidir'
 description: 'Ventajas e inconvenientes de celebrar la comunión en casa, en un jardín o en un salón: espacio, número de invitados, comodidad, presupuesto y qué necesita el catering.'
-pubDate: 2027-01-18
+pubDate: 2027-01-04
 category: Comuniones
 image: /images/optimized/blog-comunion-casa-salon.webp
 imageAlt: 'Ilustración de una casa con jardín y mesa de comunión decorada con globos blancos y una paloma'

@@ -1,7 +1,7 @@
 ---
 title: '10 preguntas antes de contratar el catering de tu boda'
 description: 'Las preguntas que conviene hacer al catering antes de firmar: qué incluye el precio, personal, prueba de menú, alergias, bebida, horarios, plan B y condiciones.'
-pubDate: 2027-01-11
+pubDate: 2027-01-25
 category: Bodas
 image: /images/optimized/blog-preguntas-catering-boda.webp
 imageAlt: 'Ilustración de una libreta con una lista de comprobación, un bolígrafo y una copa de vino'

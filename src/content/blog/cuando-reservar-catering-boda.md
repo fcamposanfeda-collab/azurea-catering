@@ -1,7 +1,7 @@
 ---
 title: 'Cuándo reservar el catering de la boda: calendario de los 12 meses previos'
 description: 'Cuándo contratar el catering de tu boda y qué hacer cada mes: reserva, prueba de menú, número de invitados, menús especiales y últimos detalles.'
-pubDate: 2027-01-04
+pubDate: 2027-01-18
 category: Bodas
 image: /images/optimized/blog-cuando-reservar-boda.webp
 imageAlt: 'Ilustración de un calendario con una fecha marcada con un corazón, anillos y una pluma'
