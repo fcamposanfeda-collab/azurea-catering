@@ -5,6 +5,7 @@ import ContactForm from '../components/forms/ContactForm.astro';
 import BudgetSection from '../components/sections/BudgetSection.astro';
 import ServiceArea from '../components/sections/ServiceArea.astro';
 import Reviews from '../components/sections/Reviews.astro';
+import HeroSlider from '../components/sections/HeroSlider.astro';
 import ServicesCarousel from '../components/sections/ServicesCarousel.astro';
 import { getPageMeta } from '../data/pages-meta';
 import { routes } from '../data/routes';
@@ -23,57 +24,11 @@ import { halfColumnSizes, srcsetFor } from '../utils/responsive';
     as="image"
     href="/images/optimized/azurea-salon.webp"
     imagesrcset={srcsetFor('/images/optimized/azurea-salon.webp')}
-    imagesizes={halfColumnSizes}
+    imagesizes="100vw"
     type="image/webp"
     fetchpriority="high"
   />
-  <section class="hero">
-    <div class="container hero__layout">
-      <div class="hero__content" data-reveal>
-        <div class="hero__brand-badge" aria-label="Azurea Catering">
-          <img
-            src="/images/optimized/logo-azurea-120.webp"
-            alt="Logotipo de Azurea Catering"
-            width="50"
-            height="34"
-          />
-          <span>Azurea Catering</span>
-        </div>
-        <h1>
-          <span class="hero__kicker">Catering en Ciudad Real</span>
-          Eventos con sabor, elegancia y gusto.
-        </h1>
-        <p class="lead">
-          Diseñamos celebraciones que se recuerdan por cómo saben, cómo se viven y cómo se sienten.
-          Desde bodas hasta eventos de empresa en Ciudad Real y a alrededor de una hora, creamos propuestas de
-          catering personalizadas para que cada celebración sea como la habías imaginado.
-        </p>
-        <div class="hero__actions">
-          <Button href={routes.contact} size="lg">Solicitar presupuesto</Button>
-          <Button href={routes.services} variant="outline" size="lg">Ver servicios</Button>
-        </div>
-      </div>
-
-      <div class="hero__visual" data-reveal>
-        <img
-          class="hero__photo"
-          src="/images/optimized/azurea-salon.webp"
-          srcset={srcsetFor('/images/optimized/azurea-salon.webp')}
-          sizes={halfColumnSizes}
-          alt="Mesa servida bajo una carpa en una celebración de Azurea Catering"
-          width="1400"
-          height="1050"
-          fetchpriority="high"
-          decoding="async"
-        />
-        <div class="hero__shade" aria-hidden="true"></div>
-        <div class="hero__note">
-          <strong>Tu presupuesto, tus opciones.</strong>
-          <p>Catering y celebraciones adaptadas a lo que quieres invertir.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <HeroSlider />
 
   <ServicesCarousel />
 

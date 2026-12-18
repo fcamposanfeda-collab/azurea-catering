@@ -1,0 +1,186 @@
+---
+import { srcsetFor } from '../../utils/responsive';
+import { routes } from '../../data/routes';
+
+const slides = [
+  {
+    image: '/images/optimized/azurea-salon.webp',
+    alt: 'Salón montado por Azurea Catering con mesas redondas y centros de flores',
+    position: 'center 60%',
+  },
+  {
+    word: 'Bodas',
+    subtitle: 'Cócteles y banquetes en finca, de la bienvenida al baile',
+    cta: 'Ver bodas',
+    href: routes.weddings,
+    image: '/images/optimized/azurea-celebracion.webp',
+    alt: 'Invitados en el cóctel de una boda servida por Azurea en el jardín de una finca',
+    position: 'center 55%',
+  },
+  {
+    word: 'Comuniones',
+    subtitle: 'Menús para mayores y pequeños, con candy bar incluido',
+    cta: 'Ver comuniones',
+    href: routes.communions,
+    image: '/images/optimized/azurea-salon-comunion.webp',
+    alt: 'Mesas montadas por Azurea para la comida de una primera comunión',
+    position: 'center 55%',
+  },
+  {
+    word: 'Empresas',
+    subtitle: 'Cenas de Navidad, cócteles, desayunos y coffee breaks',
+    cta: 'Ver empresas',
+    href: routes.business,
+    image: '/images/optimized/azurea-equipo-camareros.webp',
+    alt: 'Equipo de camareros de Azurea con bandejas en la escalinata de un jardín',
+    position: 'center 40%',
+  },
+  {
+    word: 'Celebraciones',
+    subtitle: 'Cumpleaños, aniversarios y bautizos, en casa o en finca',
+    cta: 'Ver celebraciones',
+    href: routes.celebrations,
+    image: '/images/optimized/azurea-champan-brindis.webp',
+    alt: 'Brindis con copas de cava servidas por Azurea al aire libre',
+    position: 'center 45%',
+  },
+];
+---
+
+<section class="hero-slider" aria-roledescription="carrusel" aria-label="Azurea Catering" data-hero>
+  {
+    slides.map((slide, index) => (
+      <div
+        class:list={['hero-slider__slide', { 'is-active': index === 0 }]}
+        aria-roledescription="diapositiva"
+        aria-label={`${index + 1} de ${slides.length}`}
+        aria-hidden={index === 0 ? undefined : 'true'}
+        inert={index === 0 ? undefined : true}
+        data-hero-slide
+      >
+        <img
+          class="hero-slider__img"
+          src={slide.image}
+          srcset={srcsetFor(slide.image)}
+          sizes="100vw"
+          alt={slide.alt}
+          width="1400"
+          height="1050"
+          loading={index === 0 ? 'eager' : 'lazy'}
+          fetchpriority={index === 0 ? 'high' : undefined}
+          decoding={index === 0 ? 'sync' : 'async'}
+          style={`object-position: ${slide.position}`}
+        />
+        <div class="hero-slider__content container">
+          {index === 0 ? (
+            <>
+              <h1 class="hero-slider__h1">
+                <span class="hero-slider__eyebrow">Catering en Ciudad Real</span>
+                Eventos con sabor, elegancia y gusto
+              </h1>
+              <p class="hero-slider__subtitle">
+                Bodas, comuniones y eventos de empresa en Ciudad Real y a una hora a la redonda, con propuestas
+                a medida de lo que quieres invertir.
+              </p>
+              <div class="hero-slider__actions">
+                <a class="btn btn--primary btn--lg" href={routes.contact}>Solicitar presupuesto</a>
+                <a class="hero-slider__ghost" href={routes.services}>Ver servicios</a>
+              </div>
+            </>
+          ) : (
+            <>
+              <span class="hero-slider__eyebrow">Azurea Catering</span>
+              <p class="hero-slider__word">{slide.word}</p>
+              <p class="hero-slider__subtitle">{slide.subtitle}</p>
+              <div class="hero-slider__actions">
+                <a class="hero-slider__ghost" href={slide.href}>{slide.cta}</a>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    ))
+  }
+
+  <div class="hero-slider__controls container">
+    <div class="hero-slider__dots">
+      {
+        slides.map((slide, index) => (
+          <button
+            type="button"
+            class:list={['hero-slider__dot', { 'is-active': index === 0 }]}
+            aria-label={`Ir a la diapositiva ${index + 1}${slide.word ? `: ${slide.word}` : ''}`}
+            data-hero-dot={index}
+          />
+        ))
+      }
+    </div>
+    <div class="hero-slider__arrows">
+      <button type="button" class="hero-slider__arrow" aria-label="Diapositiva anterior" data-hero-prev>
+        <span aria-hidden="true">←</span>
+      </button>
+      <button type="button" class="hero-slider__arrow" aria-label="Diapositiva siguiente" data-hero-next>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-hero]');
+  if (root) {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = 0;
+    let timer: number | undefined;
+    let paused = false;
+
+    const show = (next: number) => {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === index;
+        slide.classList.toggle('is-active', active);
+        if (active) {
+          slide.removeAttribute('aria-hidden');
+          slide.inert = false;
+        } else {
+          slide.setAttribute('aria-hidden', 'true');
+          slide.inert = true;
+        }
+      });
+      dots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
+    };
+
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      if (reduced || paused) return;
+      stop();
+      timer = window.setInterval(() => show(index + 1), 6500);
+    };
+    const manual = (next: number) => { paused = true; stop(); show(next); };
+
+    // Las fotos de las demás diapositivas se cargan después de la primera, sin competir con ella.
+    window.addEventListener('load', () => {
+      slides.slice(1).forEach((slide) => slide.querySelector('img')?.setAttribute('loading', 'eager'));
+      start();
+    });
+
+    root.querySelector('[data-hero-prev]')?.addEventListener('click', () => manual(index - 1));
+    root.querySelector('[data-hero-next]')?.addEventListener('click', () => manual(index + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => manual(i)));
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', start);
+
+    let x0: number | null = null;
+    root.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 45) manual(index + (dx < 0 ? 1 : -1));
+      x0 = null;
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  }
+</script>
