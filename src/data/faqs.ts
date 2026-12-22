@@ -125,3 +125,59 @@ export const celebrationFaqs = [
       'Sí. Preparamos opciones infantiles y platos para celíacos, alergias e intolerancias, vegetarianos y veganos.',
   },
 ] as const;
+
+export const baptismFaqs = [
+  {
+    question: '¿Hacéis catering para bautizos en Ciudad Real?',
+    answer:
+      'Sí. Preparamos el catering de bautizos en Ciudad Real capital y en localidades a alrededor de una hora, en casa, en el jardín, en una finca o en un salón. Nos ocupamos de la comida, el servicio, el montaje y la recogida.',
+  },
+  {
+    question: '¿Cuánto cuesta el catering de un bautizo?',
+    answer:
+      'El precio es siempre personalizado: depende del número de invitados, del formato (aperitivo, cóctel o comida en mesa) y del servicio que incluyáis. Como referencia, las celebraciones parten desde 25 € por persona. Nos decís cuánto queréis invertir y os preparamos opciones reales dentro de ese presupuesto.',
+  },
+  {
+    question: '¿Qué formato encaja mejor en un bautizo?',
+    answer:
+      'Lo más habitual es un cóctel o aperitivo largo después de la iglesia, que deja moverse a los invitados y atender al bebé con calma. Si hay muchas personas mayores o la celebración se alarga, recomendamos una comida servida en mesa.',
+  },
+  {
+    question: '¿Preparáis menú para niños y para alergias?',
+    answer:
+      'Sí. Hacemos opciones infantiles y platos para celíacos, alergias e intolerancias, vegetarianos y veganos. Indicadnos las alergias que conozcáis al pedir el presupuesto.',
+  },
+  {
+    question: '¿Con cuánta antelación hay que reservar?',
+    answer:
+      'Lo ideal es escribirnos en cuanto tengáis la fecha de la ceremonia. En primavera y otoño hay más celebraciones, así que conviene reservar con uno o dos meses de margen. Si es más urgente, preguntadnos igualmente.',
+  },
+];
+
+export const coffeeBreakFaqs = [
+  {
+    question: '¿Hacéis coffee break para empresas en Ciudad Real?',
+    answer:
+      'Sí. Montamos coffee breaks y desayunos de trabajo en oficinas, hoteles, salas de formación, naves y espacios de eventos de Ciudad Real y de localidades a alrededor de una hora.',
+  },
+  {
+    question: '¿Qué incluye un coffee break?',
+    answer:
+      'Un coffee break clásico lleva café, té e infusiones, zumos y aguas, bollería y salados como mini sándwiches o pinchos de tortilla. Se puede ampliar con fruta, opciones saludables o un almuerzo ligero, y nosotros nos ocupamos del montaje, la reposición y la recogida.',
+  },
+  {
+    question: '¿Cuánto cuesta un coffee break de empresa?',
+    answer:
+      'El precio es personalizado: depende del número de asistentes, de cuántas pausas haya en la jornada y de lo que incluya cada una. Te enviamos la propuesta por escrito, con el precio cerrado y factura a nombre de la empresa.',
+  },
+  {
+    question: '¿Podéis hacer varias pausas en la misma jornada?',
+    answer:
+      'Sí. Organizamos la pausa de media mañana, el almuerzo y la pausa de la tarde ajustados al horario del programa, para que la jornada no se retrase.',
+  },
+  {
+    question: '¿Con cuánta antelación hay que pedirlo?',
+    answer:
+      'Para jornadas y formaciones, con una o dos semanas suele bastar. Para congresos o eventos grandes, mejor con más margen. Si es para esta misma semana, escríbenos y te decimos si podemos.',
+  },
+];

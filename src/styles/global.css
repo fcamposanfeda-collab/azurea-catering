@@ -2632,3 +2632,9 @@ h2 + .lead {
   font-weight: 700;
   text-decoration: underline;
 }
+
+/* Un solo menú de ejemplo, centrado. */
+.grid--single {
+  max-width: 34rem;
+  margin-inline: auto;
+}

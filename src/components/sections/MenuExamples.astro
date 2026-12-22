@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { id, eyebrow, title, lead, menus, footnote, tone = 'cream' } = Astro.props;
-const cols = menus.length >= 3 ? 'grid--3' : 'grid--2';
+const cols = menus.length >= 3 ? 'grid--3' : menus.length === 2 ? 'grid--2' : 'grid--single';
 ---
 
 <section class={tone === 'cream' ? 'section section--cream' : 'section'} aria-labelledby={id}>
