@@ -118,11 +118,33 @@ async function submitWithFormSubmit(data: FormData, formType: string) {
     }),
   });
 
-  const result = (await response.json()) as { success?: string };
+  const result = (await response.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
 
-  if (!response.ok || result.success !== 'true') {
-    throw new Error('No se pudo enviar el formulario.');
+  if (!response.ok || String(result.success) !== 'true') {
+    throw new Error(result.message ?? `FormSubmit respondió ${response.status}`);
   }
+}
+
+/** Si el envío falla, ofrece mandar los mismos datos por WhatsApp para no perder la solicitud. */
+function showWhatsAppFallback(form: HTMLFormElement, data: FormData, formType: string) {
+  const text = [
+    'Hola, quiero pedir presupuesto (el formulario de la web no se envió):',
+    `Nombre: ${data.get('nombre') ?? ''}`,
+    `Teléfono: ${data.get('telefono') || 'No indicado'}`,
+    `Email: ${data.get('email') ?? ''}`,
+    buildMessage(data, formType),
+  ].join('\n');
+  let link = form.querySelector<HTMLAnchorElement>('[data-form-whatsapp]');
+  if (!link) {
+    link = document.createElement('a');
+    link.dataset.formWhatsapp = '';
+    link.className = 'btn btn--secondary btn--lg';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Enviar estos datos por WhatsApp';
+    form.querySelector('[data-form-status]')?.after(link);
+  }
+  link.href = `${contact.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
 function initContactForms(accessKey: string) {
@@ -185,12 +207,15 @@ function initContactForms(accessKey: string) {
             ? '¡Solicitud enviada! Prepararemos una propuesta privada para tu viaje a España.'
             : '¡Solicitud enviada! Te responderemos pronto a tu correo o teléfono.',
         );
-      } catch {
+      } catch (error) {
+        console.error('Error al enviar el formulario:', error);
+        window.umami?.track('Formulario con error', { formulario: formType });
         showStatus(
           form,
           'error',
-          `No pudimos enviar el formulario. Escríbenos a ${contact.email} o llámanos al ${contact.phoneDisplay}.`,
+          `No pudimos enviar el formulario. Pulsa el botón para mandarnos los mismos datos por WhatsApp, o escríbenos a ${contact.email} o llámanos al ${contact.phoneDisplay}.`,
         );
+        showWhatsAppFallback(form, data, formType);
       } finally {
         submitButton?.removeAttribute('disabled');
         if (submitButton) submitButton.textContent = defaultLabel;
