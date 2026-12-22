@@ -41,6 +41,14 @@ export const reviews: Review[] = [
     text: 'Gastronomía inolvidable y un servicio impecable en nuestra boda.',
   },
   {
+    name: 'Belén',
+    date: 'octubre 2026',
+    event: 'Boda',
+    source: 'bodas.net',
+    topic: 'boda',
+    text: 'Contratamos este catering para la boda y superaron expectativas: la comida buenísima, la presentación espectacular y el servicio de 10. Tanto nosotros como los invitados quedamos contentísimos. Sin duda lo recomendaría para cualquier celebración. ¡Muchas gracias!',
+  },
+  {
     name: 'Lucía S.',
     date: 'noviembre 2026',
     source: 'Google',
@@ -84,7 +92,7 @@ export const reviews: Review[] = [
     event: 'Boda',
     source: 'bodas.net',
     topic: 'boda',
-    text: 'Hicieron de nuestro día, un momento único.',
+    text: 'Solo podemos dar las gracias por el increíble trabajo que hicieron en nuestra boda. Cuidaron cada detalle con un mimo espectacular, siempre cercanos, atentos y pendientes de todos los invitados en todo momento…',
   },
   {
     name: 'Clara V.',
@@ -103,20 +111,20 @@ export const reviews: Review[] = [
     text: 'Los contraté para mi cumpleaños y ha sido todo un descubrimiento! Comida buenísima y servicio de 10. Muy recomendable.',
   },
   {
+    name: 'Mario',
+    date: 'mayo 2026',
+    event: 'Bodas de plata',
+    source: 'bodas.net',
+    topic: 'celebracion',
+    text: 'Para nuestra celebración de bodas de plata queríamos algo especial, y este catering lo hizo posible. La comida fue exquisita, variada y perfectamente elaborada, y el servicio fue atento y muy profesional. Una experiencia excelente de principio a fin.',
+  },
+  {
     name: 'Antonio',
     date: 'febrero 2026',
     event: 'Comunión',
     source: 'bodas.net',
     topic: 'comunion',
     text: 'Comunión de 10.',
-  },
-  {
-    name: 'Belén',
-    date: 'octubre 2026',
-    event: 'Boda',
-    source: 'bodas.net',
-    topic: 'boda',
-    text: 'Nuestra especial boda.',
   },
   {
     name: 'Francisco G.',
