@@ -90,9 +90,9 @@ async function submitWithWeb3Forms(accessKey: string, data: FormData, formType: 
   payload.append('message', buildMessage(data, formType));
 
   const response = await fetch(WEB3FORMS_ENDPOINT, { method: 'POST', body: payload });
-  const result = (await response.json()) as { success?: boolean; message?: string };
+  const result = (await response.json().catch(() => ({}))) as { success?: boolean | string; message?: string };
 
-  if (!response.ok || !result.success) {
+  if (!response.ok || String(result.success) !== 'true') {
     throw new Error(result.message ?? 'No se pudo enviar el formulario.');
   }
 }
@@ -177,9 +177,12 @@ function initContactForms(accessKey: string) {
       if (submitButton) submitButton.textContent = 'Enviando…';
 
       try {
-        if (accessKey) {
+        // Web3Forms como servicio principal; si falla, se intenta con FormSubmit antes de mostrar el error.
+        try {
+          if (!accessKey) throw new Error('Sin clave de Web3Forms');
           await submitWithWeb3Forms(accessKey, data, formType);
-        } else {
+        } catch (web3Error) {
+          console.warn('Web3Forms falló, se prueba FormSubmit:', web3Error);
           await submitWithFormSubmit(data, formType);
         }
 
@@ -244,6 +247,11 @@ function preselectEventType() {
 
 preselectEventType();
 
-const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
+/**
+ * Clave pública del formulario «contact_form_azurea» de Web3Forms (envía a azureacatering@gmail.com).
+ * Es pública por diseño (Web3Forms indica que puede ir en el código del navegador). El secreto de GitHub, si existe, tiene prioridad.
+ */
+const WEB3FORMS_PUBLIC_KEY = 'cc4ce793-7392-40a1-ae70-12f884ad9bdd';
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || WEB3FORMS_PUBLIC_KEY;
 
 initContactForms(accessKey);
