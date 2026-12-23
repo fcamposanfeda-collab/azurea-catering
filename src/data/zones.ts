@@ -590,7 +590,7 @@ export const zones: Zone[] = [
       {
         question: '¿Cuánto cuesta el catering de una boda en la zona?',
         answer:
-          'Cada boda se presupuesta a medida, así que el precio depende de la comida, la bebida, el servicio y el montaje que elijas con nosotros. Los menús de boda parten desde 80 € por invitado. Te lo detallamos todo en una propuesta a medida.',
+          'Cada boda se presupuesta a medida, así que el precio depende de la comida, la bebida, el servicio y el montaje que elijas con nosotros. Los menús de boda parten desde 90 € por invitado. Te lo detallamos todo en una propuesta a medida.',
       },
     ],
   },

@@ -12,7 +12,7 @@ faqs:
   - question: '¿Hace falta plan B en una boda de primavera?'
     answer: 'Sí. En primavera puede llover y las noches de La Mancha refrescan. Conviene tener prevista una carpa o un espacio cubierto y calefacción exterior para la noche.'
   - question: '¿Cuánto cuesta el catering de una boda en primavera?'
-    answer: 'El precio es totalmente personalizado. Los menús de boda de Azurea parten desde 80 € por invitado, y el precio final depende de la comida, la bebida, el servicio y el montaje que elijáis.'
+    answer: 'El precio es totalmente personalizado. Los menús de boda de Azurea parten desde 90 € por invitado, y el precio final depende de la comida, la bebida, el servicio y el montaje que elijáis.'
 ---
 
 **Una boda en primavera en Ciudad Real es una de las mejores opciones: días templados, campo verde y producto de temporada, pero hay que reservar pronto y tener plan B para la lluvia y el fresco de la noche.** Mayo es el mes más pedido; abril y principios de junio dan más disponibilidad. En este artículo te contamos qué fechas elegir, qué tiempo esperar en La Mancha y cómo preparar el catering para que todo salga bien llueva o no.
@@ -80,6 +80,6 @@ Muchas parejas eligen celebrar en pueblos con encanto de la provincia y alrededo
 
 ## El presupuesto
 
-El precio de un catering de boda en primavera es siempre personalizado: depende de la comida, la bebida, el servicio y el montaje que elijáis. Como referencia, en Azurea los menús de boda parten **desde 80 € por invitado**. Lo que más lo mueve está explicado en [cuánto cuesta un catering de boda en Ciudad Real](/blog/precio-catering-boda-ciudad-real/).
+El precio de un catering de boda en primavera es siempre personalizado: depende de la comida, la bebida, el servicio y el montaje que elijáis. Como referencia, en Azurea los menús de boda parten **desde 90 € por invitado**. Lo que más lo mueve está explicado en [cuánto cuesta un catering de boda en Ciudad Real](/blog/precio-catering-boda-ciudad-real/).
 
 Mira nuestro [catering para bodas en Ciudad Real](/bodas/) o [pedidnos presupuesto](/contacto/) con la fecha, el lugar y el número aproximado de invitados.

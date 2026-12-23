@@ -65,6 +65,6 @@ Cóctel largo y generoso de pie y después un banquete más corto (por ejemplo, 
 
 ## ¿Y el precio?
 
-Depende de la propuesta, no del nombre del formato. Un cóctel que sustituye a la comida necesita muchos bocados y más personal; un banquete necesita más mobiliario y montaje. En Azurea cada boda se presupuesta a medida y los menús de boda parten desde 80 € por invitado. Lo explicamos en [cuánto cuesta un catering de boda](/blog/precio-catering-boda-ciudad-real/).
+Depende de la propuesta, no del nombre del formato. Un cóctel que sustituye a la comida necesita muchos bocados y más personal; un banquete necesita más mobiliario y montaje. En Azurea cada boda se presupuesta a medida y los menús de boda parten desde 90 € por invitado. Lo explicamos en [cuánto cuesta un catering de boda](/blog/precio-catering-boda-ciudad-real/).
 
 Mira nuestro [catering de bodas](/bodas/) o [cuéntanos vuestra idea](/contacto/) y os proponemos el formato que mejor encaje.
