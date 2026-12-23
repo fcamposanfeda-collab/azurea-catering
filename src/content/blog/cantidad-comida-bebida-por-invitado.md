@@ -83,6 +83,6 @@ Lo habitual es que el consumo sea mayor en la primera hora y vaya bajando. Un ca
 
 Partimos del formato, de la hora de inicio y de fin, del número de adultos y niños y del tipo de celebración, y con eso ajustamos piezas, raciones y bebida. Si es un bautizo o una celebración familiar, tienes ejemplos en [catering para bautizo en Ciudad Real](/blog/catering-bautizo-ciudad-real/).
 
-El precio siempre es personalizado, porque depende de la comida y los servicios que elijas. Como referencia: bodas desde 80 € por invitado, comuniones desde 30 € por persona, y celebraciones y empresas desde 25 € por persona.
+El precio siempre es personalizado, porque depende de la comida y los servicios que elijas. Como referencia: bodas desde 90 € por invitado, comuniones desde 30 € por persona, y celebraciones y empresas desde 25 € por persona.
 
 Mira todos nuestros [servicios de catering](/servicios/) o [escríbenos](/contacto/) con la fecha, el formato y el número de invitados, y te preparamos una propuesta ajustada.
